@@ -779,6 +779,72 @@ table.clasificacion-table .form-label {
     font-weight: 600;
     white-space: nowrap;
 }
+        /* AJUSTES DE COMPACTACIÓN DE LA CLASIFICACIÓN */
+
+/* Enlaces de los clubes */
+table.clasificacion-table .team-link,
+table.clasificacion-table .team-link:visited {
+    color: #f1f5fb !important;
+    text-decoration: none !important;
+    font-size: 1rem;
+    font-weight: 800;
+}
+
+table.clasificacion-table .team-link:hover {
+    color: #20c4d2 !important;
+}
+
+/* Ocultar el texto Últimos 5 */
+table.clasificacion-table .form-label {
+    display: none;
+}
+
+/* Tabla más compacta */
+table.clasificacion-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+/* Distribución de columnas */
+table.clasificacion-table th:nth-child(1),
+table.clasificacion-table td:nth-child(1) {
+    width: 5%;
+}
+
+table.clasificacion-table th:nth-child(2),
+table.clasificacion-table td:nth-child(2) {
+    width: 30%;
+}
+
+table.clasificacion-table th:nth-child(n+3),
+table.clasificacion-table td:nth-child(n+3) {
+    width: 7.22%;
+}
+
+/* Filas más estrechas */
+table.clasificacion-table td {
+    padding-top: 6px;
+    padding-bottom: 6px;
+}
+
+table.clasificacion-table .team-td {
+    gap: 10px;
+    padding: 6px 10px;
+}
+
+/* Escudos ligeramente más compactos */
+table.clasificacion-table .team-td .team-crest-wrapper {
+    width: 46px !important;
+    height: 46px !important;
+    min-width: 46px;
+}
+
+table.clasificacion-table .team-td .team-crest-wrapper img,
+table.clasificacion-table .team-td .team-crest-wrapper svg {
+    max-width: 40px !important;
+    max-height: 40px !important;
+}
     </style>
 </head>
 <body>
