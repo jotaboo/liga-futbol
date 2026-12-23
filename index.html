@@ -213,7 +213,85 @@ nav a.active {
             color: #888;
             font-weight: 600;
         }
+/* NUEVO DISEÑO: TARJETAS DE PRÓXIMA JORNADA */
 
+.match-card {
+    min-width: 220px;
+    flex: 0 0 calc(25% - 8px);
+    background: linear-gradient(145deg, #17243b, #101a2c);
+    border: 1px solid #293d5c;
+    border-radius: 14px;
+    padding: 16px 12px;
+    text-align: center;
+    transition: all 0.25s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.match-card:hover {
+    transform: translateY(-5px);
+    border-color: #13B8C8;
+    box-shadow: 0 8px 22px rgba(19, 184, 200, 0.12);
+}
+
+.match-time {
+    font-size: 0.72rem;
+    color: #9EB3CC;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    margin-bottom: 12px;
+}
+
+.match-teams {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    margin: 12px 0;
+    gap: 8px;
+}
+
+.match-card .team-crest-wrapper {
+    width: 48px !important;
+    height: 48px !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: rgba(255,255,255,0.06);
+    border-radius: 12px;
+    padding: 5px;
+}
+
+.match-card .team-crest-wrapper img,
+.match-card .team-crest-wrapper svg {
+    max-width: 38px !important;
+    max-height: 38px !important;
+    object-fit: contain;
+}
+
+.match-vs {
+    font-weight: 800;
+    color: #13B8C8;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+}
+
+.match-card p {
+    color: #FFFFFF;
+    font-size: 0.73rem !important;
+    font-weight: 700;
+    margin-top: 12px;
+}
+
+.match-card:hover .match-vs {
+    color: #FFFFFF;
+}
+
+@media (max-width: 600px) {
+    .match-card {
+        flex: 0 0 75%;
+    }
+}
         /* LAYOUT PRINCIPAL (50% - 50%) */
         .main-grid {
             display: grid;
