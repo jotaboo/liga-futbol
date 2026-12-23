@@ -1,1490 +1,418 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Liga Caixabank - Portal Oficial</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <meta name="description" content="Liga CaixaBank - Competición de fútbol">
+    <title>Liga CaixaBank | Fútbol</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
     <style>
         :root {
-            --cb-blue: #007FAE;
-            --cb-dark: #121212;
-            --cb-card: #1E1E1E;
-            --cb-gray: #E5E8EB;
-            --cb-white: #FFFFFF;
+            --background: #080e1b;
+            --surface: #111c30;
+            --surface-light: #192840;
+            --primary: #16bfd0;
+            --text: #f4f7fc;
+            --muted: #91a1b8;
+            --border: rgba(255,255,255,0.08);
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Inter', -apple-system, sans-serif;
-        }
-
-        img, svg {
-            max-width: 100% !important;
-            height: auto !important;
-            display: inline-block;
-            vertical-align: middle;
         }
 
         body {
-            background-color: var(--cb-dark);
-            color: var(--cb-gray);
-            font-size: 13px;
-            line-height: 1.4;
+            font-family: 'Inter', sans-serif;
+            background: var(--background);
+            color: var(--text);
+            min-height: 100vh;
         }
 
-        header {
-    background: linear-gradient(120deg, #101b35 0%, #172b50 60%, #123d58 100%);
-    border-bottom: 3px solid #13B8C8;
-    padding: 22px 24px;
-    position: relative;
-    overflow: hidden;
-}
-
-        .header-container {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 18px;
-    max-width: 1300px;
-    margin: 0 auto;
-    position: relative;
-    z-index: 1;
-}
-
-        .header-logo {
-    max-height: 65px !important;
-    width: auto !important;
-    object-fit: contain;
-}
-
-        header h1 {
-    color: #FFFFFF;
-    font-size: 2rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-}
-
-        nav {
-    background: #0D1528;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    padding: 13px 20px;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    border-bottom: 1px solid #263957;
-    box-shadow: 0 5px 18px rgba(0,0,0,0.2);
-}
-
-        nav a {
-    color: #B8C5D9;
-    text-decoration: none;
-    font-weight: 700;
-    padding: 10px 17px;
-    border-radius: 8px;
-    font-size: 0.83rem;
-    transition: all 0.25s ease;
-}
-
-        nav a:hover,
-nav a.active {
-    background: linear-gradient(135deg, #087FAE, #13B8C8);
-    color: #FFFFFF;
-    transform: translateY(-2px);
-}
-
-       @media (max-width: 600px) {
-    header {
-        padding: 17px 12px;
-    }
-
-    .header-container {
-        gap: 10px;
-    }
-
-    .header-logo {
-        max-height: 45px !important;
-    }
-
-    header h1 {
-        font-size: 1.25rem;
-    }
-
-    nav {
-        gap: 5px;
-        padding: 9px 5px;
-    }
-
-    nav a {
-        padding: 8px 10px;
-        font-size: 0.72rem;
-    }
-}
-
-        /* CARRUSEL DE PRÓXIMA JORNADA SUPERIOR */
-        .slider-container {
-            position: relative;
-            display: flex;
-            align-items: center;
-        }
-
-        .matches-grid {
-            display: flex;
-            gap: 10px;
-            overflow-x: auto;
-            scroll-behavior: smooth;
-            width: 100%;
-            padding-bottom: 5px;
-            scrollbar-width: none;
-        }
-
-        .matches-grid::-webkit-scrollbar {
-            display: none;
-        }
-
-        .match-card {
-            min-width: 200px;
-            flex: 0 0 calc(25% - 8px);
-            background: #161616;
-            border: 1px solid #2a2a2a;
-            border-radius: 6px;
-            padding: 10px;
-            text-align: center;
-        }
-
-        .slider-btn {
-            background: rgba(0, 127, 174, 0.2);
-            color: var(--cb-white);
-            border: 1px solid var(--cb-blue);
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            cursor: pointer;
-            font-weight: bold;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: absolute;
-            z-index: 10;
-            transition: background 0.2s;
-        }
-
-        .slider-btn:hover { background: var(--cb-blue); }
-        .slider-btn.prev { left: -14px; }
-        .slider-btn.next { right: -14px; }
-
-        .match-teams {
-            display: flex;
-            align-items: center;
-            justify-content: space-around;
-            margin: 6px 0;
-        }
-
-        .team-crest-wrapper {
-            width: 32px !important;
-            height: 32px !important;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        .team-crest-wrapper img, .team-crest-wrapper svg {
-            max-width: 32px !important;
-            max-height: 32px !important;
-            object-fit: contain;
-        }
-
-        .match-vs {
-            font-weight: 800;
-            color: var(--cb-blue);
-            font-size: 0.85rem;
-        }
-
-        .match-time {
-            font-size: 0.68rem;
-            color: #888;
-            font-weight: 600;
-        }
-        
-/* NUEVO DISEÑO: TARJETAS DE PRÓXIMA JORNADA */
-
-.match-card {
-    min-width: 220px;
-    flex: 0 0 calc(25% - 8px);
-    background: linear-gradient(145deg, #17243b, #101a2c);
-    border: 1px solid #293d5c;
-    border-radius: 14px;
-    padding: 16px 12px;
-    text-align: center;
-    transition: all 0.25s ease;
-    position: relative;
-    overflow: hidden;
-}
-
-.match-card:hover {
-    transform: translateY(-5px);
-    border-color: #13B8C8;
-    box-shadow: 0 8px 22px rgba(19, 184, 200, 0.12);
-}
-
-.match-time {
-    font-size: 0.72rem;
-    color: #9EB3CC;
-    font-weight: 700;
-    letter-spacing: 0.4px;
-    margin-bottom: 12px;
-}
-
-.match-teams {
-    display: flex;
-    align-items: center;
-    justify-content: space-around;
-    margin: 12px 0;
-    gap: 8px;
-}
-
-.match-card .team-crest-wrapper {
-    width: 48px !important;
-    height: 48px !important;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    background: rgba(255,255,255,0.06);
-    border-radius: 12px;
-    padding: 5px;
-}
-
-.match-card .team-crest-wrapper img,
-.match-card .team-crest-wrapper svg {
-    max-width: 38px !important;
-    max-height: 38px !important;
-    object-fit: contain;
-}
-
-.match-vs {
-    font-weight: 800;
-    color: #13B8C8;
-    font-size: 0.85rem;
-    letter-spacing: 1px;
-}
-
-.match-card p {
-    color: #FFFFFF;
-    font-size: 0.73rem !important;
-    font-weight: 700;
-    margin-top: 12px;
-}
-
-.match-card:hover .match-vs {
-    color: #FFFFFF;
-}
-
-@media (max-width: 600px) {
-    .match-card {
-        flex: 0 0 75%;
-    }
-}
-        
-        /* LAYOUT PRINCIPAL (50% - 50%) */
-        .main-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 20px;
-    align-items: stretch;
-}
-        /* LIMPIEZA DE LA PORTADA */
-.right-column {
-    display: none;
-}
-
-        .right-column {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-            height: 100%;
-        }
-
-        /* TABLA DE CLASIFICACIÓN Y TONOS AZULES */
-        table.clasificacion-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 0.85rem;
-        }
-
-        table.clasificacion-table th, table.clasificacion-table td {
-            padding: 7px 4px;
-            text-align: center;
-            border-bottom: 1px solid #282828;
-        }
-
-        table.clasificacion-table th {
-            background-color: #121212;
-            color: var(--cb-blue);
-            font-weight: 700;
-            font-size: 0.75rem;
-        }
-
-        .pos-cell {
-            position: relative;
-            font-weight: 800;
-            font-size: 0.9rem;
-        }
-
-        /* Tonos de Azul de la Liga */
-        .blue-rank-top::before {
-            content: ''; position: absolute; left: 2px; top: 15%; bottom: 15%; width: 4px; background-color: #00bfff; border-radius: 2px;
-        }
-        .blue-rank-mid::before {
-            content: ''; position: absolute; left: 2px; top: 15%; bottom: 15%; width: 4px; background-color: #007FAE; border-radius: 2px;
-        }
-        .blue-rank-low::before {
-            content: ''; position: absolute; left: 2px; top: 15%; bottom: 15%; width: 4px; background-color: #003366; border-radius: 2px;
-        }
-
-        /* CLASIFICACIÓN: ESCUDOS Y CLUBES MÁS GRANDES */
-
-table.clasificacion-table .team-td {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-    text-align: left;
-    padding: 10px 12px;
-}
-
-table.clasificacion-table .team-td .team-crest-wrapper {
-    width: 52px !important;
-    height: 52px !important;
-    min-width: 52px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    background: rgba(255,255,255,0.06);
-    border-radius: 12px;
-    padding: 4px;
-}
-
-table.clasificacion-table .team-td .team-crest-wrapper img,
-table.clasificacion-table .team-td .team-crest-wrapper svg {
-    max-width: 46px !important;
-    max-height: 46px !important;
-    object-fit: contain;
-}
-
-table.clasificacion-table .team-link {
-    font-size: 0.95rem;
-    font-weight: 800;
-    line-height: 1.3;
-}
-
-/* NUEVA CLASIFICACIÓN: FASE REGULAR */
-
-#clasificacion {
-    overflow-x: auto;
-    background: linear-gradient(145deg, #17243b, #101827);
-    border: 1px solid #293d5c;
-    border-radius: 14px;
-}
-
-#clasificacion h2 {
-    font-size: 1.15rem;
-    font-weight: 800;
-    letter-spacing: 0.3px;
-    margin-bottom: 16px;
-}
-
-table.clasificacion-table {
-    width: 100%;
-    border-collapse: separate;
-    border-spacing: 0;
-    font-size: 0.78rem;
-}
-
-table.clasificacion-table th {
-    background: #0c1525;
-    color: #9EB3CC;
-    padding: 11px 4px;
-    font-size: 0.68rem;
-    font-weight: 800;
-    border-bottom: 1px solid #344966;
-}
-
-table.clasificacion-table td {
-    padding: 9px 4px;
-    text-align: center;
-    border-bottom: 1px solid rgba(255,255,255,0.06);
-    transition: background 0.2s ease;
-}
-
-table.clasificacion-table tbody tr:hover td {
-    background: rgba(255,255,255,0.07);
-}
-
-/* ZONA 1: LUCHA POR EL TÍTULO */
-table.clasificacion-table tbody tr:nth-child(-n+6) td {
-    background-color: rgba(19,184,200,0.055);
-}
-
-/* ZONA 2: LUCHA POR EUROPA */
-table.clasificacion-table tbody tr:nth-child(n+7):nth-child(-n+12) td {
-    background-color: rgba(59,130,246,0.055);
-}
-
-/* ZONA 3: LUCHA POR EL DESCENSO */
-table.clasificacion-table tbody tr:nth-child(n+13):nth-child(-n+18) td {
-    background-color: rgba(239,68,68,0.055);
-}
-
-/* SEPARACIÓN ENTRE LAS TRES ZONAS */
-table.clasificacion-table tbody tr:nth-child(7) td,
-table.clasificacion-table tbody tr:nth-child(13) td {
-    border-top: 2px solid #40516b;
-}
-
-.pos-cell {
-    font-size: 0.9rem;
-    font-weight: 900;
-}
-
-.blue-rank-top::before {
-    background-color: #13B8C8;
-    width: 4px;
-}
-
-.blue-rank-mid::before {
-    background-color: #438BFF;
-    width: 4px;
-}
-
-.blue-rank-low::before {
-    background-color: #F06464;
-    width: 4px;
-}
-
-.team-td {
-    gap: 8px;
-}
-
-.team-link {
-    font-size: 0.76rem;
-    font-weight: 750;
-}
-
-.team-link:hover {
-    color: #13B8C8;
-}
-        
-        /* CARRUSEL DE ESTADÍSTICAS */
-        .stats-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 10px;
-        }
-
-        .stats-nav-btn {
-            background: #222;
-            color: var(--cb-white);
-            border: 1px solid #444;
-            width: 26px;
-            height: 26px;
-            border-radius: 4px;
-            cursor: pointer;
-            font-weight: bold;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .stats-nav-btn:hover { background: var(--cb-blue); border-color: var(--cb-blue); }
-
-        .stats-slide { display: none; }
-        .stats-slide.active { display: block; }
-
-        .stat-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 0.82rem;
-        }
-
-        .stat-table td {
-            padding: 6px 6px;
-            border-bottom: 1px solid #282828;
-        }
-
-        .stat-table td:first-child { font-weight: 700; color: #888; width: 20px; }
-        .stat-table td:nth-child(2) {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            color: var(--cb-white);
-            font-weight: 600;
-        }
-        .stat-table td:last-child { text-align: right; color: var(--cb-blue); font-weight: 800; }
-
-        .player-mini-photo {
-            width: 28px;
-            height: 28px;
-            object-fit: cover;
-            border-radius: 4px;
-            border: 1px solid #333;
-            flex-shrink: 0;
-        }
-
-        /* NOTICIAS ALINEADAS A LA MITAD EXACTA CON CUERPO Y FECHA */
-        .news-card-container {
-            flex-grow: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            margin-bottom: 0;
-        }
-
-        .news-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 8px;
-        }
-
-        .news-card-wrapper {
-            position: relative;
-            flex-grow: 1;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .news-slide {
-            display: none;
-            flex-direction: column;
-            gap: 10px;
-            background: #161616;
-            padding: 10px;
-            border-radius: 6px;
-            border: 1px solid #282828;
-            height: 100%;
-            box-sizing: border-box;
-        }
-
-        .news-slide.active { display: flex; }
-
-        /* Animaciones verticales */
-        .news-slide.slide-up { animation: slideUp 0.35s ease-out; }
-        .news-slide.slide-down { animation: slideDown 0.35s ease-out; }
-
-        @keyframes slideUp {
-            from { opacity: 0; transform: translateY(15px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        @keyframes slideDown {
-            from { opacity: 0; transform: translateY(-15px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Foto hasta la mitad exacta (180px) */
-        .news-big-img {
-            width: 100%;
-            height: 180px !important;
-            object-fit: cover;
-            border-radius: 6px;
-            border: 1px solid #333;
-            flex-shrink: 0;
-        }
-
-        .news-content {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            flex-grow: 1;
-            justify-content: space-between;
-        }
-
-        .news-meta {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            font-size: 0.65rem;
-        }
-
-        .news-tag {
-            color: var(--cb-blue);
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .news-date {
-            color: #888;
-            font-weight: 600;
-        }
-
-        .news-title {
-            color: var(--cb-white);
-            font-size: 0.95rem;
-            font-weight: 800;
-            line-height: 1.25;
-        }
-
-        .news-desc {
-            font-size: 0.78rem;
-            color: #b8b8b8;
-            line-height: 1.4;
-            text-align: justify;
-        }
-
-        /* GALERÍA DE CLUBES (3 FILAS DE 6) */
-        .teams-grid {
-            display: grid;
-            grid-template-columns: repeat(6, 1fr);
-            gap: 8px;
-        }
-
-        .team-card {
-            border-radius: 6px;
-            padding: 8px 5px;
-            text-align: center;
-            color: var(--cb-white);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: space-between;
-            min-height: 120px;
-        }
-
-        .team-card .team-crest-wrapper {
-            width: 36px !important;
-            height: 36px !important;
-            margin-bottom: 4px;
-        }
-
-        .team-card .team-crest-wrapper img, .team-card .team-crest-wrapper svg {
-            max-width: 36px !important;
-            max-height: 36px !important;
-        }
-
-        .team-card h3 {
-            font-size: 0.72rem;
-            line-height: 1.1;
-            margin-bottom: 2px;
-        }
-
-        .team-card p {
-            font-size: 0.6rem;
-            opacity: 0.8;
-        }
-
-        .btn-team {
-            margin-top: 6px;
-            padding: 3px 6px;
-            background: rgba(255,255,255,0.15);
-            border-radius: 10px;
-            color: var(--cb-white);
+        a {
+            color: inherit;
             text-decoration: none;
-            font-size: 0.58rem;
+        }
+
+        .topbar {
+            height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5%;
+            background: rgba(11, 19, 34, 0.96);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            font-size: 19px;
+            font-weight: 900;
+            letter-spacing: -0.7px;
+        }
+
+        .brand-mark {
+            width: 39px;
+            height: 39px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, #16bfd0, #0879aa);
+            color: #06121e;
+            font-weight: 900;
+            font-size: 17px;
+        }
+
+        .brand span {
+            color: var(--primary);
+        }
+
+        .sponsor {
+            color: var(--muted);
+            font-size: 12px;
             font-weight: 700;
         }
 
-        .btn-team:hover { background: var(--cb-white); color: #111; }
-
-        /* Colores oficiales de los 18 clubes */
-        .bg-advallecas { background: linear-gradient(135deg, #EE2E3B, #333333); border: 1px solid #FFFFFF; }
-        .bg-aebarcelona { background: linear-gradient(135deg, #003366, #111); border: 1px solid #C0C0C0; }
-        .bg-athleticvalenciano { background: linear-gradient(135deg, #DA291C, #FF6600); border: 1px solid #FFFFFF; }
-        .bg-castrelos { background: linear-gradient(135deg, #1E3F20, #1B2A4A); border: 1px solid #E2E5E8; }
-        .bg-cetarragona { background: linear-gradient(135deg, #8B0000, #1B365D); border: 1px solid #FFFFFF; }
-        .bg-deportivobarakaldo { background: linear-gradient(135deg, #C99400, #1A1A1A); border: 1px solid #FFFFFF; }
-        .bg-euskaria { background: linear-gradient(135deg, #009B48, #DA291C); border: 1px solid #FFFFFF; }
-        .bg-fcmalaga { background: linear-gradient(135deg, #551A8B, #70D6FF); border: 1px solid #FFFFFF; }
-        .bg-lucentino { background: linear-gradient(135deg, #0055A5, #111); border: 1px solid #E5A93C; }
-        .bg-metropolitanosc { background: linear-gradient(135deg, #1B4D3E, #C5A059); border: 1px solid #FFFFFF; }
-        .bg-rayocanario { background: linear-gradient(135deg, #FFC800, #002855); border: 1px solid #FFFFFF; }
-        .bg-rcdzaragoza { background: linear-gradient(135deg, #A71930, #1D2A44); border: 1px solid #D4AF37; }
-        .bg-rcfmadrid { background: linear-gradient(135deg, #800020, #111); border: 1px solid #D4AF37; }
-        .bg-rclugo { background: linear-gradient(135deg, #D32F2F, #37474F); border: 1px solid #FFFFFF; }
-        .bg-realsevilla { background: linear-gradient(135deg, #0A192F, #C0C0C0); border: 1px solid #FFFFFF; }
-        .bg-sdpucela { background: linear-gradient(135deg, #5B2C6F, #1A1A1A); border: 1px solid #FFFFFF; }
-        .bg-triana { background: linear-gradient(135deg, #9E1B32, #3A5A40); border: 1px solid #F8F9FA; }
-        .bg-udgijon { background: linear-gradient(135deg, #C8102E, #1D2A44); border: 1px solid #FFFFFF; }
-
-        @media (max-width: 900px) {
-            .main-grid { grid-template-columns: 1fr; }
-            .teams-grid { grid-template-columns: repeat(3, 1fr); }
-            .match-card { flex: 0 0 calc(50% - 5px); }
+        .navigation {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            padding: 15px 5%;
+            border-bottom: 1px solid var(--border);
+            background: #0c1525;
         }
-        /* MÁS AIRE EN LOS BLOQUES PRINCIPALES */
 
-#jornada,
-#clasificacion {
-    padding: 18px 20px !important;
-    margin: 12px 14px !important;
-    box-sizing: border-box;
-    border-radius: 16px;
-}
+        .navigation a {
+            padding: 11px 17px;
+            border-radius: 9px;
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 700;
+            transition: 0.2s;
+        }
 
-/* ESPACIO ENTRE EL TÍTULO Y EL CONTENIDO */
-#jornada h2,
-#clasificacion h2 {
-    margin-bottom: 18px;
-}
+        .navigation a:hover,
+        .navigation a.active {
+            color: white;
+            background: var(--surface-light);
+        }
 
-/* SEPARACIÓN DE LAS TARJETAS DE PARTIDOS */
-#jornada .slider-container {
-    margin-top: 8px;
-}
-        /* INFORMACIÓN DEL CLUB Y RACHA */
+        .navigation a.active {
+            box-shadow: inset 0 -2px var(--primary);
+        }
 
-table.clasificacion-table .team-info {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    gap: 5px;
-    min-width: 0;
-}
+        .container {
+            width: 90%;
+            max-width: 1440px;
+            margin: 35px auto;
+        }
 
-table.clasificacion-table .team-form {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-}
+        .hero {
+            position: relative;
+            overflow: hidden;
+            padding: 55px;
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            background:
+                radial-gradient(circle at 85% 20%, rgba(22,191,208,0.19), transparent 30%),
+                linear-gradient(120deg, #172943, #101a2d 65%, #102d43);
+        }
 
-table.clasificacion-table .form-dot {
-    width: 15px;
-    height: 15px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    background: rgba(255,255,255,0.12);
-    color: #aab8ca;
-    font-size: 9px;
-    font-weight: 800;
-}
+        .hero-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 30px;
+            background: rgba(22,191,208,0.12);
+            color: var(--primary);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
 
-table.clasificacion-table .form-label {
-    margin-left: 5px;
-    color: #8999ad;
-    font-size: 9px;
-    font-weight: 600;
-    white-space: nowrap;
-}
-        /* AJUSTES DE COMPACTACIÓN DE LA CLASIFICACIÓN */
+        .hero h1 {
+            max-width: 700px;
+            margin-top: 23px;
+            font-size: clamp(36px, 5vw, 65px);
+            line-height: 1.05;
+            letter-spacing: -3px;
+            font-weight: 900;
+        }
 
-/* Enlaces de los clubes */
-table.clasificacion-table .team-link,
-table.clasificacion-table .team-link:visited {
-    color: #f1f5fb !important;
-    text-decoration: none !important;
-    font-size: 1rem;
-    font-weight: 800;
-}
+        .hero h1 span {
+            color: var(--primary);
+        }
 
-table.clasificacion-table .team-link:hover {
-    color: #20c4d2 !important;
-}
+        .hero p {
+            max-width: 540px;
+            margin-top: 18px;
+            color: #aab9ce;
+            font-size: 15px;
+            line-height: 1.8;
+        }
 
-/* Ocultar el texto Últimos 5 */
-table.clasificacion-table .form-label {
-    display: none;
-}
+        .hero-footer {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 30px;
+        }
 
-/* Tabla más compacta */
-table.clasificacion-table {
-    width: 100%;
-    table-layout: fixed;
-    border-collapse: collapse;
-}
+        .hero-button {
+            display: inline-block;
+            padding: 13px 20px;
+            border-radius: 9px;
+            background: var(--primary);
+            color: #071521;
+            font-size: 13px;
+            font-weight: 800;
+        }
 
-/* Distribución de columnas */
-table.clasificacion-table th:nth-child(1),
-table.clasificacion-table td:nth-child(1) {
-    width: 5%;
-}
+        .hero-secondary {
+            padding: 13px 20px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            color: white;
+            font-size: 13px;
+            font-weight: 700;
+        }
 
-table.clasificacion-table th:nth-child(2),
-table.clasificacion-table td:nth-child(2) {
-    width: 30%;
-}
+        .section-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 35px 0 17px;
+        }
 
-table.clasificacion-table th:nth-child(n+3),
-table.clasificacion-table td:nth-child(n+3) {
-    width: 7.22%;
-}
+        .section-heading h2 {
+            font-size: 20px;
+            font-weight: 800;
+        }
 
-/* Filas más estrechas */
-table.clasificacion-table td {
-    padding-top: 6px;
-    padding-bottom: 6px;
-}
+        .section-heading span {
+            color: var(--muted);
+            font-size: 12px;
+        }
 
-table.clasificacion-table .team-td {
-    gap: 10px;
-    padding: 6px 10px;
-}
+        .quick-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
 
-/* Escudos ligeramente más compactos */
-table.clasificacion-table .team-td .team-crest-wrapper {
-    width: 46px !important;
-    height: 46px !important;
-    min-width: 46px;
-}
+        .quick-card {
+            min-height: 145px;
+            padding: 23px;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            background: var(--surface);
+            transition: 0.2s;
+        }
 
-table.clasificacion-table .team-td .team-crest-wrapper img,
-table.clasificacion-table .team-td .team-crest-wrapper svg {
-    max-width: 40px !important;
-    max-height: 40px !important;
-}
+        .quick-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(22,191,208,0.5);
+            background: var(--surface-light);
+        }
+
+        .quick-card .number {
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .quick-card h3 {
+            margin-top: 15px;
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .quick-card p {
+            margin-top: 7px;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .content-panel {
+            margin-top: 25px;
+            padding: 28px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: var(--surface);
+        }
+
+        .content-panel h2 {
+            font-size: 19px;
+            font-weight: 800;
+        }
+
+        .empty-content {
+            margin-top: 20px;
+            padding: 35px 15px;
+            border: 1px dashed rgba(255,255,255,0.13);
+            border-radius: 12px;
+            color: var(--muted);
+            text-align: center;
+            font-size: 13px;
+        }
+
+        footer {
+            margin-top: 55px;
+            padding: 25px 5%;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            text-align: center;
+            font-size: 11px;
+        }
+
+        @media (max-width: 750px) {
+            .topbar {
+                padding: 0 5%;
+            }
+
+            .sponsor {
+                display: none;
+            }
+
+            .navigation {
+                justify-content: flex-start;
+                overflow-x: auto;
+                padding: 12px 4%;
+            }
+
+            .navigation a {
+                white-space: nowrap;
+                padding: 10px 13px;
+            }
+
+            .container {
+                width: 92%;
+                margin-top: 22px;
+            }
+
+            .hero {
+                padding: 32px 24px;
+            }
+
+            .hero h1 {
+                letter-spacing: -1.5px;
+            }
+
+            .quick-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .content-panel {
+                padding: 20px;
+            }
+        }
     </style>
 </head>
+
 <body>
 
-    <header>
-        <div class="header-container">
-            <img src="img/logo-liga.png" alt="Liga Caixabank Logo" class="header-logo" onerror="createSvgFallback(this, 'LC', '#007FAE', '#FFFFFF')">
-            <h1>Liga Caixabank</h1>
-        </div>
+    <header class="topbar">
+        <a href="index.html" class="brand">
+            <div class="brand-mark">LC</div>
+            <div>LIGA <span>CAIXABANK</span></div>
+        </a>
+        <div class="sponsor">PATROCINADOR PRINCIPAL · CaixaBank</div>
     </header>
 
-    <nav>
+    <nav class="navigation">
         <a href="index.html" class="active">Inicio</a>
-        <a href="calendario.html">Calendario</a>
+        <a href="#calendario">Calendario</a>
         <a href="#clasificacion">Clasificación</a>
         <a href="#estadisticas">Estadísticas</a>
         <a href="#noticias">Noticias</a>
         <a href="#equipos">Equipos</a>
     </nav>
 
-    <div class="container">
-        
-        <!-- CARRUSEL SUPERIOR: PRÓXIMA JORNADA -->
-        <section id="jornada" class="card">
-            <h2>Próxima Jornada (Jornada 1)</h2>
-            <div class="slider-container">
-                <button class="slider-btn prev" onclick="scrollMatches(-1)">❮</button>
-                <div class="matches-grid" id="matchesScroll">
-                    
-                    <div class="match-card">
-                        <div class="match-time">Vie 21 Ago • 19:00</div>
-                        <div class="match-teams">
-                            <div class="team-crest-wrapper"><img src="img/lucentino.png" alt="" onerror="createSvgFallback(this, 'LUC', '#0055A5', '#E5A93C')"></div>
-                            <div class="match-vs">VS</div>
-                            <div class="team-crest-wrapper"><img src="img/realsevilla.png" alt="" onerror="createSvgFallback(this, 'SEV', '#0A192F', '#C0C0C0')"></div>
-                        </div>
-                        <p style="font-size: 0.72rem; font-weight: 700;">Sp. Lucentino vs Real Sevilla</p>
-                    </div>
+    <main class="container">
 
-                    <div class="match-card">
-                        <div class="match-time">Vie 21 Ago • 22:00</div>
-                        <div class="match-teams">
-                            <div class="team-crest-wrapper"><img src="img/gijon.png" alt="" onerror="createSvgFallback(this, 'GIJ', '#C8102E', '#FFFFFF')"></div>
-                            <div class="match-vs">VS</div>
-                            <div class="team-crest-wrapper"><img src="img/aebarcelona.png" alt="" onerror="createSvgFallback(this, 'BAR', '#003366', '#C0C0C0')"></div>
-                        </div>
-                        <p style="font-size: 0.72rem; font-weight: 700;">UD Gijón vs AE Barcelona</p>
-                    </div>
-
-                    <div class="match-card">
-                        <div class="match-time">Sáb 22 Ago • 17:00</div>
-                        <div class="match-teams">
-                            <div class="team-crest-wrapper"><img src="img/athleticvalenciano.png" alt="" onerror="createSvgFallback(this, 'ATV', '#DA291C', '#FFFFFF')"></div>
-                            <div class="match-vs">VS</div>
-                            <div class="team-crest-wrapper"><img src="img/advallecas.png" alt="" onerror="createSvgFallback(this, 'VLL', '#EE2E3B', '#FFFFFF')"></div>
-                        </div>
-                        <p style="font-size: 0.72rem; font-weight: 700;">Atlètic Valencià vs AD Vallecas</p>
-                    </div>
-
-                    <div class="match-card">
-                        <div class="match-time">Sáb 22 Ago • 19:30</div>
-                        <div class="match-teams">
-                            <div class="team-crest-wrapper"><img src="img/sdpucela.png" alt="" onerror="createSvgFallback(this, 'PUC', '#5B2C6F', '#FFFFFF')"></div>
-                            <div class="match-vs">VS</div>
-                            <div class="team-crest-wrapper"><img src="img/deportivobarakaldo.png" alt="" onerror="createSvgFallback(this, 'BAK', '#C99400', '#FFFFFF')"></div>
-                        </div>
-                        <p style="font-size: 0.72rem; font-weight: 700;">SD Pucela vs D. Barakaldo</p>
-                    </div>
-
-                    <div class="match-card">
-                        <div class="match-time">Sáb 22 Ago • 22:00</div>
-                        <div class="match-teams">
-                            <div class="team-crest-wrapper"><img src="img/zaragoza.png" alt="" onerror="createSvgFallback(this, 'ZAR', '#A71930', '#D4AF37')"></div>
-                            <div class="match-vs">VS</div>
-                            <div class="team-crest-wrapper"><img src="img/cetarragona.png" alt="" onerror="createSvgFallback(this, 'TAR', '#8B0000', '#FFFFFF')"></div>
-                        </div>
-                        <p style="font-size: 0.72rem; font-weight: 700;">RCD Zaragoza vs CE Tarragona</p>
-                    </div>
-
-                    <div class="match-card">
-                        <div class="match-time">Dom 23 Ago • 17:30</div>
-                        <div class="match-teams">
-                            <div class="team-crest-wrapper"><img src="img/euskaria.png" alt="" onerror="createSvgFallback(this, 'EUS', '#009B48', '#FFFFFF')"></div>
-                            <div class="match-vs">VS</div>
-                            <div class="team-crest-wrapper"><img src="img/rclugo.png" alt="" onerror="createSvgFallback(this, 'LUG', '#D32F2F', '#FFFFFF')"></div>
-                        </div>
-                        <p style="font-size: 0.72rem; font-weight: 700;">EK Euskaria vs RC Lugo</p>
-                    </div>
-
-                    <div class="match-card">
-                        <div class="match-time">Dom 23 Ago • 19:00</div>
-                        <div class="match-teams">
-                            <div class="team-crest-wrapper"><img src="img/triana.png" alt="" onerror="createSvgFallback(this, 'TRI', '#9E1B32', '#F8F9FA')"></div>
-                            <div class="match-vs">VS</div>
-                            <div class="team-crest-wrapper"><img src="img/rayocanario.png" alt="" onerror="createSvgFallback(this, 'RAC', '#FFC800', '#002855')"></div>
-                        </div>
-                        <p style="font-size: 0.72rem; font-weight: 700;">Triana Balompié vs Rayo Canario</p>
-                    </div>
-
-                    <div class="match-card">
-                        <div class="match-time">Dom 23 Ago • 19:00</div>
-                        <div class="match-teams">
-                            <div class="team-crest-wrapper"><img src="img/castrelos.png" alt="" onerror="createSvgFallback(this, 'CAS', '#1E3F20', '#E2E5E8')"></div>
-                            <div class="match-vs">VS</div>
-                            <div class="team-crest-wrapper"><img src="img/rcfmadrid.png" alt="" onerror="createSvgFallback(this, 'MAD', '#800020', '#FFFFFF')"></div>
-                        </div>
-                        <p style="font-size: 0.72rem; font-weight: 700;">CD Castrelos vs RCF Madrid</p>
-                    </div>
-
-                    <div class="match-card">
-                        <div class="match-time">Dom 23 Ago • 22:00</div>
-                        <div class="match-teams">
-                            <div class="team-crest-wrapper"><img src="img/metropolitanosc.png" alt="" onerror="createSvgFallback(this, 'MET', '#1B4D3E', '#C5A059')"></div>
-                            <div class="match-vs">VS</div>
-                            <div class="team-crest-wrapper"><img src="img/fcmalaga.png" alt="" onerror="createSvgFallback(this, 'MAL', '#551A8B', '#FFFFFF')"></div>
-                        </div>
-                        <p style="font-size: 0.72rem; font-weight: 700;">Metropolitano SC vs FC Málaga</p>
-                    </div>
-
-                </div>
-                <button class="slider-btn next" onclick="scrollMatches(1)">❯</button>
+        <section class="hero">
+            <div class="hero-label">● Temporada oficial</div>
+            <h1>EL FÚTBOL SE VIVE.<br><span>LA LIGA SE JUEGA.</span></h1>
+            <p>
+                Bienvenido al universo de la Liga CaixaBank.
+                Sigue la competición, descubre los clubes y vive
+                cada jornada de una liga única.
+            </p>
+            <div class="hero-footer">
+                <a href="#clasificacion" class="hero-button">Ver clasificación</a>
+                <a href="#calendario" class="hero-secondary">Explorar competición</a>
             </div>
         </section>
 
-        <!-- LAYOUT PRINCIPAL (50% - 50%) -->
-        <div class="main-grid">
-            
-            <!-- COLUMNA IZQUIERDA: TABLA DE CLASIFICACIÓN ORDENADA ALFABÉTICAMENTE -->
-            <section id="clasificacion" class="card" style="margin-bottom: 0;">
-                <h2>Tabla de Clasificación</h2>
-                <table class="clasificacion-table">
-                    <thead>
-                        <tr>
-                            <th>Pos</th>
-                            <th style="text-align: left; padding-left: 10px;">Club</th>
-                            <th>PJ</th><th>PG</th><th>PE</th><th>PP</th>
-                            <th>GF</th><th>GC</th><th>DG</th><th>Pts</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td class="pos-cell blue-rank-top">1</td>
-                            <td class="team-td">
-    <div class="team-crest-wrapper">
-        <img src="img/advallecas.png" alt="" onerror="createSvgFallback(this, 'VLL', '#EE2E3B', '#FFFFFF')">
-    </div>
-    <div class="team-info">
-        <a href="equipos/advallecas.html" class="team-link">AD Vallecas</a>
-        <div class="team-form">
-            <span class="form-dot">—</span>
-            <span class="form-dot">—</span>
-            <span class="form-dot">—</span>
-            <span class="form-dot">—</span>
-            <span class="form-dot">—</span>
-            <span class="form-label">Últimos 5</span>
-        </div>
-    </div>
-</td>
-                            <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td>
-                        </tr>
-                        <tr>
-                            <td class="pos-cell blue-rank-top">2</td>
-                            <td class="team-td">
-                                <div class="team-crest-wrapper"><img src="img/aebarcelona.png" alt="" onerror="createSvgFallback(this, 'BAR', '#003366', '#C0C0C0')"></div>
-                                <a href="equipos/aebarcelona.html" class="team-link">AE Barcelona</a>
-                            </td>
-                            <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td>
-                        </tr>
-                        <tr>
-                            <td class="pos-cell blue-rank-top">3</td>
-                            <td class="team-td">
-                                <div class="team-crest-wrapper"><img src="img/athleticvalenciano.png" alt="" onerror="createSvgFallback(this, 'ATV', '#DA291C', '#FFFFFF')"></div>
-                                <a href="equipos/athleticvalenciano.html" class="team-link">Atlètic Valencià</a>
-                            </td>
-                            <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td>
-                        </tr>
-                        <tr>
-                            <td class="pos-cell blue-rank-top">4</td>
-                            <td class="team-td">
-                                <div class="team-crest-wrapper"><img src="img/castrelos.png" alt="" onerror="createSvgFallback(this, 'CAS', '#1E3F20', '#E2E5E8')"></div>
-                                <a href="equipos/equipo-1.html" class="team-link">CD Castrelos</a>
-                            </td>
-                            <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td>
-                        </tr>
-                        <tr>
-                            <td class="pos-cell blue-rank-top">5</td>
-                            <td class="team-td">
-                                <div class="team-crest-wrapper"><img src="img/cetarragona.png" alt="" onerror="createSvgFallback(this, 'TAR', '#8B0000', '#FFFFFF')"></div>
-                                <a href="equipos/cetarragona.html" class="team-link">CE Tarragona</a>
-                            </td>
-                            <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td>
-                        </tr>
-                        <tr>
-                            <td class="pos-cell blue-rank-top">6</td>
-                            <td class="team-td">
-                                <div class="team-crest-wrapper"><img src="img/deportivobarakaldo.png" alt="" onerror="createSvgFallback(this, 'BAK', '#C99400', '#FFFFFF')"></div>
-                                <a href="equipos/deportivobarakaldo.html" class="team-link">D. Barakaldo</a>
-                            </td>
-                            <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td>
-                        </tr>
-                        <tr>
-                            <td class="pos-cell blue-rank-mid">7</td>
-                            <td class="team-td">
-                                <div class="team-crest-wrapper"><img src="img/euskaria.png" alt="" onerror="createSvgFallback(this, 'EUS', '#009B48', '#FFFFFF')"></div>
-                                <a href="equipos/euskaria.html" class="team-link">EK Euskaria</a>
-                            </td>
-                            <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td>
-                        </tr>
-                        <tr>
-                            <td class="pos-cell blue-rank-mid">8</td>
-                            <td class="team-td">
-                                <div class="team-crest-wrapper"><img src="img/fcmalaga.png" alt="" onerror="createSvgFallback(this, 'MAL', '#551A8B', '#FFFFFF')"></div>
-                                <a href="equipos/fcmalaga.html" class="team-link">FC Málaga</a>
-                            </td>
-                            <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td>
-                        </tr>
-                        <tr>
-                            <td class="pos-cell blue-rank-mid">9</td>
-                            <td class="team-td">
-                                <div class="team-crest-wrapper"><img src="img/metropolitanosc.png" alt="" onerror="createSvgFallback(this, 'MET', '#1B4D3E', '#C5A059')"></div>
-                                <a href="equipos/metropolitanosc.html" class="team-link">Metropolitano SC</a>
-                            </td>
-                            <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td>
-                        </tr>
-                        <tr>
-                            <td class="pos-cell blue-rank-mid">10</td>
-                            <td class="team-td">
-                                <div class="team-crest-wrapper"><img src="img/rclugo.png" alt="" onerror="createSvgFallback(this, 'LUG', '#D32F2F', '#FFFFFF')"></div>
-                                <a href="equipos/rclugo.html" class="team-link">RC Lugo</a>
-                            </td>
-                            <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td>
-                        </tr>
-                        <tr>
-                            <td class="pos-cell blue-rank-mid">11</td>
-                            <td class="team-td">
-                                <div class="team-crest-wrapper"><img src="img/zaragoza.png" alt="" onerror="createSvgFallback(this, 'ZAR', '#A71930', '#D4AF37')"></div>
-                                <a href="equipos/equipo-5.html" class="team-link">RCD Zaragoza</a>
-                            </td>
-                            <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td>
-                        </tr>
-                        <tr>
-                            <td class="pos-cell blue-rank-mid">12</td>
-                            <td class="team-td">
-                                <div class="team-crest-wrapper"><img src="img/rcfmadrid.png" alt="" onerror="createSvgFallback(this, 'MAD', '#800020', '#FFFFFF')"></div>
-                                <a href="equipos/rcfmadrid.html" class="team-link">RCF Madrid</a>
-                            </td>
-                            <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td>
-                        </tr>
-                        <tr>
-                            <td class="pos-cell blue-rank-low">13</td>
-                            <td class="team-td">
-                                <div class="team-crest-wrapper"><img src="img/rayocanario.png" alt="" onerror="createSvgFallback(this, 'RAC', '#FFC800', '#002855')"></div>
-                                <a href="equipos/rayocanario.html" class="team-link">Rayo Canario</a>
-                            </td>
-                            <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td>
-                        </tr>
-                        <tr>
-                            <td class="pos-cell blue-rank-low">14</td>
-                            <td class="team-td">
-                                <div class="team-crest-wrapper"><img src="img/realsevilla.png" alt="" onerror="createSvgFallback(this, 'SEV', '#0A192F', '#C0C0C0')"></div>
-                                <a href="equipos/realsevilla.html" class="team-link">Real Sevilla</a>
-                            </td>
-                            <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td>
-                        </tr>
-                        <tr>
-                            <td class="pos-cell blue-rank-low">15</td>
-                            <td class="team-td">
-                                <div class="team-crest-wrapper"><img src="img/sdpucela.png" alt="" onerror="createSvgFallback(this, 'PUC', '#5B2C6F', '#FFFFFF')"></div>
-                                <a href="equipos/sdpucela.html" class="team-link">SD Pucela</a>
-                            </td>
-                            <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td>
-                        </tr>
-                        <tr>
-                            <td class="pos-cell blue-rank-low">16</td>
-                            <td class="team-td">
-                                <div class="team-crest-wrapper"><img src="img/lucentino.png" alt="" onerror="createSvgFallback(this, 'LUC', '#0055A5', '#E5A93C')"></div>
-                                <a href="equipos/equipo-2.html" class="team-link">Sp. Lucentino</a>
-                            </td>
-                            <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td>
-                        </tr>
-                        <tr>
-                            <td class="pos-cell blue-rank-low">17</td>
-                            <td class="team-td">
-                                <div class="team-crest-wrapper"><img src="img/triana.png" alt="" onerror="createSvgFallback(this, 'TRI', '#9E1B32', '#F8F9FA')"></div>
-                                <a href="equipos/equipo-3.html" class="team-link">Triana Balompié</a>
-                            </td>
-                            <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td>
-                        </tr>
-                        <tr>
-                            <td class="pos-cell blue-rank-low">18</td>
-                            <td class="team-td">
-                                <div class="team-crest-wrapper"><img src="img/gijon.png" alt="" onerror="createSvgFallback(this, 'GIJ', '#C8102E', '#FFFFFF')"></div>
-                                <a href="equipos/equipo-4.html" class="team-link">UD Gijón</a>
-                            </td>
-                            <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td>
-                        </tr>
-                    </tbody>
-                </table>
-            </section>
-
-            <!-- COLUMNA DERECHA: ESTADÍSTICAS + NOTICIAS AMPLIADAS EXACTAS HASTA EL FINAL DE LA TABLA -->
-            <div class="right-column">
-                
-                <!-- BLOQUE DE ESTADÍSTICAS SLIDER -->
-                <section id="estadisticas" class="card" style="margin-bottom: 0;">
-                    <div class="stats-header">
-                        <h2 id="statTitle" style="margin-bottom:0;">Top Goleadores</h2>
-                        <div>
-                            <button class="stats-nav-btn" onclick="changeStatSlide(-1)">❮</button>
-                            <button class="stats-nav-btn" onclick="changeStatSlide(1)">❯</button>
-                        </div>
-                    </div>
-
-                    <!-- SLIDE 1: TOP GOLEADORES -->
-                    <div class="stats-slide active" id="stat-0">
-                        <table class="stat-table">
-                            <tr><td>1</td><td><img src="img/gabrielsantos.png" class="player-mini-photo" onerror="this.src='https://via.placeholder.com/28'">Gabriel Santos (CD Castrelos)</td><td>0</td></tr>
-                            <tr><td>2</td><td><img src="img/mateogigli.png" class="player-mini-photo" onerror="this.src='https://via.placeholder.com/28'">Mateo Gigli (CD Castrelos)</td><td>0</td></tr>
-                            <tr><td>3</td><td><img src="https://via.placeholder.com/28?text=RM" class="player-mini-photo">Rodrigo Moreno (Sp. Lucentino)</td><td>0</td></tr>
-                            <tr><td>4</td><td><img src="https://via.placeholder.com/28?text=LO" class="player-mini-photo">Lucas Ocampos (Real Sevilla)</td><td>0</td></tr>
-                            <tr><td>5</td><td><img src="https://via.placeholder.com/28?text=IW" class="player-mini-photo">Iñaki Williams (EK Euskaria)</td><td>0</td></tr>
-                        </table>
-                    </div>
-
-                    <!-- SLIDE 2: TOP ASISTENTES -->
-                    <div class="stats-slide" id="stat-1">
-                        <table class="stat-table">
-                            <tr><td>1</td><td><img src="img/peke.png" class="player-mini-photo" onerror="this.src='https://via.placeholder.com/28'">Peke (CD Castrelos)</td><td>0</td></tr>
-                            <tr><td>2</td><td><img src="img/alexblanco.png" class="player-mini-photo" onerror="this.src='https://via.placeholder.com/28'">Álex Blanco (CD Castrelos)</td><td>0</td></tr>
-                            <tr><td>3</td><td><img src="https://via.placeholder.com/28?text=DS" class="player-mini-photo">David Silva (Atlètic Valencià)</td><td>0</td></tr>
-                            <tr><td>4</td><td><img src="https://via.placeholder.com/28?text=IM" class="player-mini-photo">Iker Muniain (EK Euskaria)</td><td>0</td></tr>
-                            <tr><td>5</td><td><img src="https://via.placeholder.com/28?text=JN" class="player-mini-photo">Jesús Navas (Real Sevilla)</td><td>0</td></tr>
-                        </table>
-                    </div>
-
-                    <!-- SLIDE 3: TARJETAS AMARILLAS -->
-                    <div class="stats-slide" id="stat-2">
-                        <table class="stat-table">
-                            <tr><td>1</td><td><img src="img/martimcosta.png" class="player-mini-photo" onerror="this.src='https://via.placeholder.com/28'">Martim Costa (CD Castrelos)</td><td>0</td></tr>
-                            <tr><td>2</td><td><img src="img/uxiocarballo.png" class="player-mini-photo" onerror="this.src='https://via.placeholder.com/28'">Uxío Carballo (CD Castrelos)</td><td>0</td></tr>
-                            <tr><td>3</td><td><img src="https://via.placeholder.com/28?text=DS" class="player-mini-photo">Damián Suárez (AD Vallecas)</td><td>0</td></tr>
-                            <tr><td>4</td><td><img src="https://via.placeholder.com/28?text=RG" class="player-mini-photo">Raúl García (EK Euskaria)</td><td>0</td></tr>
-                            <tr><td>5</td><td><img src="https://via.placeholder.com/28?text=FR" class="player-mini-photo">Fernando Reges (Real Sevilla)</td><td>0</td></tr>
-                        </table>
-                    </div>
-
-                    <!-- SLIDE 4: TARJETAS ROJAS -->
-                    <div class="stats-slide" id="stat-3">
-                        <table class="stat-table">
-                            <tr><td>1</td><td><img src="img/roivarela.png" class="player-mini-photo" onerror="this.src='https://via.placeholder.com/28'">Roi Varela (CD Castrelos)</td><td>0</td></tr>
-                            <tr><td>2</td><td><img src="img/mateofontan.png" class="player-mini-photo" onerror="this.src='https://via.placeholder.com/28'">Mateo Fontán (CD Castrelos)</td><td>0</td></tr>
-                            <tr><td>3</td><td><img src="https://via.placeholder.com/28?text=M" class="player-mini-photo">Marcao (Real Sevilla)</td><td>0</td></tr>
-                            <tr><td>4</td><td><img src="https://via.placeholder.com/28?text=CA" class="player-mini-photo">Chimy Ávila (RCD Zaragoza)</td><td>0</td></tr>
-                            <tr><td>5</td><td><img src="https://via.placeholder.com/28?text=UN" class="player-mini-photo">Unai Núñez (EK Euskaria)</td><td>0</td></tr>
-                        </table>
-                    </div>
-
-                    <!-- SLIDE 5: PORTERÍAS IMBATIDAS -->
-                    <div class="stats-slide" id="stat-4">
-                        <table class="stat-table">
-                            <tr><td>1</td><td><img src="img/braisalvarez.png" class="player-mini-photo" onerror="this.src='https://via.placeholder.com/28'">Brais Álvarez (CD Castrelos)</td><td>0</td></tr>
-                            <tr><td>2</td><td><img src="https://via.placeholder.com/28?text=US" class="player-mini-photo">Unai Simón (EK Euskaria)</td><td>0</td></tr>
-                            <tr><td>3</td><td><img src="https://via.placeholder.com/28?text=B" class="player-mini-photo">Bono (Real Sevilla)</td><td>0</td></tr>
-                            <tr><td>4</td><td><img src="https://via.placeholder.com/28?text=SD" class="player-mini-photo">Stole Dimitrievski (AD Vallecas)</td><td>0</td></tr>
-                            <tr><td>5</td><td><img src="https://via.placeholder.com/28?text=JO" class="player-mini-photo">Jan Oblak (RCF Madrid)</td><td>0</td></tr>
-                        </table>
-                    </div>
-
-                    <!-- SLIDE 6: MÁS MINUTOS JUGADOS -->
-                    <div class="stats-slide" id="stat-5">
-                        <table class="stat-table">
-                            <tr><td>1</td><td><img src="img/braisalvarez.png" class="player-mini-photo" onerror="this.src='https://via.placeholder.com/28'">Brais Álvarez (CD Castrelos)</td><td>0'</td></tr>
-                            <tr><td>2</td><td><img src="img/diogoribeiro.png" class="player-mini-photo" onerror="this.src='https://via.placeholder.com/28'">Diogo Ribeiro (CD Castrelos)</td><td>0'</td></tr>
-                            <tr><td>3</td><td><img src="img/mateofontan.png" class="player-mini-photo" onerror="this.src='https://via.placeholder.com/28'">Mateo Fontán (CD Castrelos)</td><td>0'</td></tr>
-                            <tr><td>4</td><td><img src="https://via.placeholder.com/28?text=JA" class="player-mini-photo">Jordi Alba (AE Barcelona)</td><td>0'</td></tr>
-                            <tr><td>5</td><td><img src="https://via.placeholder.com/28?text=SR" class="player-mini-photo">Sergio Ramos (Real Sevilla)</td><td>0'</td></tr>
-                        </table>
-                    </div>
-                </section>
-
-                <!-- BLOQUE NOTICIAS CON FOTO AL 50% Y CUERPO RENOVAL C/ FECHA -->
-                <section id="noticias" class="card news-card-container">
-                    <div class="news-header">
-                        <h2 style="margin-bottom:0;">Prensa & Actualidad</h2>
-                        <div>
-                            <button class="stats-nav-btn" onclick="changeNewsSlide(-1)">▲</button>
-                            <button class="stats-nav-btn" onclick="changeNewsSlide(1)">▼</button>
-                        </div>
-                    </div>
-
-                    <div class="news-card-wrapper">
-                        
-                        <!-- NOTICIA 1 -->
-                        <div class="news-slide active" id="news-0">
-                            <img src="img/estadiocastrelos.png" alt="Estadio Castrelos" class="news-big-img" onerror="this.src='https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=600'">
-                            <div class="news-content">
-                                <div class="news-meta">
-                                    <span class="news-tag">LIGA CAIXABANK</span>
-                                    <span class="news-date">18 de Agosto de 2026</span>
-                                </div>
-                                <h3 class="news-title">¡Todo listo para el inicio de la temporada más esperada!</h3>
-                                <p class="news-desc">Los 18 clubes que conforman la Liga CaixaBank han ultimado sus últimos esquemas tácticos y preparación física para dar comienzo a un torneo que promete ser memorable. La igualdad máxima de las plantillas augura batallas campales en cada jornada por conquistar el título liguero.</p>
-                            </div>
-                        </div>
-
-                        <!-- NOTICIA 2 -->
-                        <div class="news-slide" id="news-1">
-                            <img src="img/celsomoure.png" alt="Celso Moure" class="news-big-img" onerror="this.src='https://images.unsplash.com/photo-1556157382-97eda2d62296?w=600'">
-                            <div class="news-content">
-                                <div class="news-meta">
-                                    <span class="news-tag">CD CASTRELOS</span>
-                                    <span class="news-date">17 de Agosto de 2026</span>
-                                </div>
-                                <h3 class="news-title">Celso Moure reafirma la apuesta firme por la masa social</h3>
-                                <p class="news-desc">El máximo mandatario del conjunto cantero valoró muy positivamente el crecimiento de la masa social y la estabilidad financiera del club en Vigo. "Hacer del Estadio Municipal de Castrelos un fortín inexpugnable es nuestra absoluta prioridad esta campaña", afirmó ante los medios oficiales.</p>
-                            </div>
-                        </div>
-
-                        <!-- NOTICIA 3 -->
-                        <div class="news-slide" id="news-2">
-                            <img src="img/logo-liga.png" alt="Calendario" class="news-big-img" onerror="this.src='https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=600'">
-                            <div class="news-content">
-                                <div class="news-meta">
-                                    <span class="news-tag">HORARIOS OFICIALES</span>
-                                    <span class="news-date">16 de Agosto de 2026</span>
-                                </div>
-                                <h3 class="news-title">Parrilla televisiva confirmada para el estreno estival</h3>
-                                <p class="news-desc">La patronal del torneo ha distribuido oficialmente los nueve enfrentamientos correspondientes a la Jornada 1. Los horarios se organizaron estratégicamente entre el viernes y el domingo para maximizar la audiencia televisiva y resguardar el bienestar físico de los futbolistas ante el calor estival.</p>
-                            </div>
-                        </div>
-
-                        <!-- NOTICIA 4 -->
-                        <div class="news-slide" id="news-3">
-                            <img src="img/1equipacioncastrelos.png" alt="Equipaciones" class="news-big-img" onerror="this.src='https://images.unsplash.com/photo-1518091043644-c1d4457512c6?w=600'">
-                            <div class="news-content">
-                                <div class="news-meta">
-                                    <span class="news-tag">EQUIPACIONES</span>
-                                    <span class="news-date">15 de Agosto de 2026</span>
-                                </div>
-                                <h3 class="news-title">Éxito rotundo en la venta de las nuevas camisetas oficiales</h3>
-                                <p class="news-desc">Las tiendas oficiales y plataformas de e-commerce de los distintos equipos registraron cifras récord de reservas en la presentación de sus indumentarias. Los aficionados han respaldado masivamente las propuestas estéticas de marcas líderes para la presente temporada de competición.</p>
-                            </div>
-                        </div>
-
-                        <!-- NOTICIA 5 -->
-                        <div class="news-slide" id="news-4">
-                            <img src="img/metropolitanosc.png" alt="Metropolitano SC" class="news-big-img" onerror="this.src='https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600'">
-                            <div class="news-content">
-                                <div class="news-meta">
-                                    <span class="news-tag">METROPOLITANO SC</span>
-                                    <span class="news-date">14 de Agosto de 2026</span>
-                                </div>
-                                <h3 class="news-title">Metropolitano SC busca empezar con pie firme el campeonato</h3>
-                                <p class="news-desc">El cuadro capitalino ultima todos los detalles tácticos de cara a recibir en su feudo al siempre peligroso FC Málaga. Este encuentro se presenta como una de las citas de mayor morbo e interés deportivo de toda la primera fecha liguera por el nivel de ambas plantillas.</p>
-                            </div>
-                        </div>
-
-                    </div>
-                </section>
-
+        <section>
+            <div class="section-heading">
+                <h2>Explora la competición</h2>
+                <span>Todo lo que necesitas seguir</span>
             </div>
 
-        </div>
+            <div class="quick-grid">
+                <a href="#calendario" class="quick-card">
+                    <div class="number">01 / JORNADAS</div>
+                    <h3>Calendario</h3>
+                    <p>Partidos, fechas y próximos enfrentamientos.</p>
+                </a>
 
-        <!-- SECCIÓN INFERIOR: GALERÍA DE LOS 18 CLUBES ORDENADOS ALFABÉTICAMENTE (3 FILAS DE 6) -->
-        <section id="equipos" class="card" style="margin-top: 15px;">
-            <h2>Clubes Participantes</h2>
-            <div class="teams-grid">
-                <div class="team-card bg-advallecas">
-                    <div class="team-crest-wrapper"><img src="img/advallecas.png" alt="" onerror="createSvgFallback(this, 'VLL', '#EE2E3B', '#FFFFFF')"></div>
-                    <h3>AD Vallecas</h3>
-                    <p>Madrid</p>
-                    <a href="equipos/advallecas.html" class="btn-team">Ver Club →</a>
-                </div>
-                <div class="team-card bg-aebarcelona">
-                    <div class="team-crest-wrapper"><img src="img/aebarcelona.png" alt="" onerror="createSvgFallback(this, 'BAR', '#003366', '#C0C0C0')"></div>
-                    <h3>AE Barcelona</h3>
-                    <p>Barcelona</p>
-                    <a href="equipos/aebarcelona.html" class="btn-team">Ver Club →</a>
-                </div>
-                <div class="team-card bg-athleticvalenciano">
-                    <div class="team-crest-wrapper"><img src="img/athleticvalenciano.png" alt="" onerror="createSvgFallback(this, 'ATV', '#DA291C', '#FFFFFF')"></div>
-                    <h3>Atlètic Valencià</h3>
-                    <p>Valencia</p>
-                    <a href="equipos/athleticvalenciano.html" class="btn-team">Ver Club →</a>
-                </div>
-                <div class="team-card bg-castrelos">
-                    <div class="team-crest-wrapper"><img src="img/castrelos.png" alt="" onerror="createSvgFallback(this, 'CAS', '#1E3F20', '#E2E5E8')"></div>
-                    <h3>CD Castrelos</h3>
-                    <p>Vigo</p>
-                    <a href="equipos/equipo-1.html" class="btn-team">Ver Club →</a>
-                </div>
-                <div class="team-card bg-cetarragona">
-                    <div class="team-crest-wrapper"><img src="img/cetarragona.png" alt="" onerror="createSvgFallback(this, 'TAR', '#8B0000', '#FFFFFF')"></div>
-                    <h3>CE Tarragona</h3>
-                    <p>Tarragona</p>
-                    <a href="equipos/cetarragona.html" class="btn-team">Ver Club →</a>
-                </div>
-                <div class="team-card bg-deportivobarakaldo">
-                    <div class="team-crest-wrapper"><img src="img/deportivobarakaldo.png" alt="" onerror="createSvgFallback(this, 'BAK', '#C99400', '#FFFFFF')"></div>
-                    <h3>D. Barakaldo</h3>
-                    <p>Barakaldo</p>
-                    <a href="equipos/deportivobarakaldo.html" class="btn-team">Ver Club →</a>
-                </div>
-                <div class="team-card bg-euskaria">
-                    <div class="team-crest-wrapper"><img src="img/euskaria.png" alt="" onerror="createSvgFallback(this, 'EUS', '#009B48', '#FFFFFF')"></div>
-                    <h3>EK Euskaria</h3>
-                    <p>Bilbao</p>
-                    <a href="equipos/euskaria.html" class="btn-team">Ver Club →</a>
-                </div>
-                <div class="team-card bg-fcmalaga">
-                    <div class="team-crest-wrapper"><img src="img/fcmalaga.png" alt="" onerror="createSvgFallback(this, 'MAL', '#551A8B', '#FFFFFF')"></div>
-                    <h3>FC Málaga</h3>
-                    <p>Málaga</p>
-                    <a href="equipos/fcmalaga.html" class="btn-team">Ver Club →</a>
-                </div>
-                <div class="team-card bg-metropolitanosc">
-                    <div class="team-crest-wrapper"><img src="img/metropolitanosc.png" alt="" onerror="createSvgFallback(this, 'MET', '#1B4D3E', '#C5A059')"></div>
-                    <h3>Metropolitano SC</h3>
-                    <p>Madrid</p>
-                    <a href="equipos/metropolitanosc.html" class="btn-team">Ver Club →</a>
-                </div>
-                <div class="team-card bg-rclugo">
-                    <div class="team-crest-wrapper"><img src="img/rclugo.png" alt="" onerror="createSvgFallback(this, 'LUG', '#D32F2F', '#FFFFFF')"></div>
-                    <h3>RC Lugo</h3>
-                    <p>Lugo</p>
-                    <a href="equipos/rclugo.html" class="btn-team">Ver Club →</a>
-                </div>
-                <div class="team-card bg-rcdzaragoza">
-                    <div class="team-crest-wrapper"><img src="img/zaragoza.png" alt="" onerror="createSvgFallback(this, 'ZAR', '#A71930', '#D4AF37')"></div>
-                    <h3>RCD Zaragoza</h3>
-                    <p>Zaragoza</p>
-                    <a href="equipos/equipo-5.html" class="btn-team">Ver Club →</a>
-                </div>
-                <div class="team-card bg-rcfmadrid">
-                    <div class="team-crest-wrapper"><img src="img/rcfmadrid.png" alt="" onerror="createSvgFallback(this, 'MAD', '#800020', '#FFFFFF')"></div>
-                    <h3>RCF Madrid</h3>
-                    <p>Madrid</p>
-                    <a href="equipos/rcfmadrid.html" class="btn-team">Ver Club →</a>
-                </div>
-                <div class="team-card bg-rayocanario">
-                    <div class="team-crest-wrapper"><img src="img/rayocanario.png" alt="" onerror="createSvgFallback(this, 'RAC', '#FFC800', '#002855')"></div>
-                    <h3>Rayo Canario</h3>
-                    <p>Las Palmas</p>
-                    <a href="equipos/rayocanario.html" class="btn-team">Ver Club →</a>
-                </div>
-                <div class="team-card bg-realsevilla">
-                    <div class="team-crest-wrapper"><img src="img/realsevilla.png" alt="" onerror="createSvgFallback(this, 'SEV', '#0A192F', '#C0C0C0')"></div>
-                    <h3>Real Sevilla</h3>
-                    <p>Sevilla</p>
-                    <a href="equipos/realsevilla.html" class="btn-team">Ver Club →</a>
-                </div>
-                <div class="team-card bg-sdpucela">
-                    <div class="team-crest-wrapper"><img src="img/sdpucela.png" alt="" onerror="createSvgFallback(this, 'PUC', '#5B2C6F', '#1A1A1A')"></div>
-                    <h3>SD Pucela</h3>
-                    <p>Valladolid</p>
-                    <a href="equipos/sdpucela.html" class="btn-team">Ver Club →</a>
-                </div>
-                <div class="team-card bg-lucentino">
-                    <div class="team-crest-wrapper"><img src="img/lucentino.png" alt="" onerror="createSvgFallback(this, 'LUC', '#0055A5', '#E5A93C')"></div>
-                    <h3>Sp. Lucentino</h3>
-                    <p>Alicante</p>
-                    <a href="equipos/equipo-2.html" class="btn-team">Ver Club →</a>
-                </div>
-                <div class="team-card bg-triana">
-                    <div class="team-crest-wrapper"><img src="img/triana.png" alt="" onerror="createSvgFallback(this, 'TRI', '#9E1B32', '#F8F9FA')"></div>
-                    <h3>Triana Balompié</h3>
-                    <p>Sevilla</p>
-                    <a href="equipos/equipo-3.html" class="btn-team">Ver Club →</a>
-                </div>
-                <div class="team-card bg-udgijon">
-                    <div class="team-crest-wrapper"><img src="img/gijon.png" alt="" onerror="createSvgFallback(this, 'GIJ', '#C8102E', '#FFFFFF')"></div>
-                    <h3>UD Gijón</h3>
-                    <p>Gijón</p>
-                    <a href="equipos/equipo-4.html" class="btn-team">Ver Club →</a>
-                </div>
+                <a href="#clasificacion" class="quick-card">
+                    <div class="number">02 / COMPETICIÓN</div>
+                    <h3>Clasificación</h3>
+                    <p>La lucha por el título, Europa y la permanencia.</p>
+                </a>
+
+                <a href="#equipos" class="quick-card">
+                    <div class="number">03 / CLUBES</div>
+                    <h3>Equipos</h3>
+                    <p>Conoce a los 18 clubes de la Liga CaixaBank.</p>
+                </a>
             </div>
         </section>
 
-    </div>
+        <section class="content-panel" id="calendario">
+            <h2>Próxima jornada</h2>
+            <div class="empty-content">Aquí construiremos el panel de partidos.</div>
+        </section>
 
-    <script>
-        // Fallback SVG para escudos
-        function createSvgFallback(imgElement, initials, bgColor, strokeColor) {
-            const svg = `
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100%" height="100%">
-                    <path d="M50 5 L85 20 V50 C85 72 50 95 50 95 C50 95 15 72 15 50 V20 Z" fill="${bgColor}" stroke="${strokeColor}" stroke-width="6"/>
-                    <text x="50" y="58" font-family="'Inter', sans-serif" font-size="28" font-weight="800" fill="${strokeColor}" text-anchor="middle" dominant-baseline="middle">${initials}</text>
-                </svg>
-            `;
-            const wrapper = imgElement.parentElement;
-            wrapper.innerHTML = svg;
-        }
+        <section class="content-panel" id="clasificacion">
+            <h2>Clasificación</h2>
+            <div class="empty-content">Aquí construiremos la nueva tabla de clasificación.</div>
+        </section>
 
-        // Carrusel de partidos superior
-        function scrollMatches(direction) {
-            const container = document.getElementById('matchesScroll');
-            const scrollAmount = 220;
-            container.scrollBy({ left: direction * scrollAmount, behavior: 'smooth' });
-        }
+        <section class="content-panel" id="estadisticas">
+            <h2>Estadísticas</h2>
+            <div class="empty-content">Aquí construiremos el apartado estadístico.</div>
+        </section>
 
-        // Slider de Estadísticas
-        let currentStatIndex = 0;
-        const totalStats = 6;
-        const statTitles = [
-            "Top Goleadores", 
-            "Top Asistentes", 
-            "Tarjetas Amarillas", 
-            "Tarjetas Rojas", 
-            "Porterías Imbatidas", 
-            "Más Minutos Jugados"
-        ];
+        <section class="content-panel" id="noticias">
+            <h2>Noticias</h2>
+            <div class="empty-content">Aquí construiremos el apartado de actualidad.</div>
+        </section>
 
-        function changeStatSlide(direction) {
-            document.getElementById(`stat-${currentStatIndex}`).classList.remove('active');
-            currentStatIndex = (currentStatIndex + direction + totalStats) % totalStats;
-            document.getElementById(`stat-${currentStatIndex}`).classList.add('active');
-            document.getElementById('statTitle').innerText = statTitles[currentStatIndex];
-        }
+        <section class="content-panel" id="equipos">
+            <h2>Clubes participantes</h2>
+            <div class="empty-content">Aquí aparecerán los 18 clubes de la competición.</div>
+        </section>
 
-        // Slider Vertical de Noticias (Auto-scroll 15s)
-        let currentNewsIndex = 0;
-        const totalNews = 5;
+    </main>
 
-        function changeNewsSlide(direction) {
-            const currentSlide = document.getElementById(`news-${currentNewsIndex}`);
-            currentSlide.classList.remove('active', 'slide-up', 'slide-down');
+    <footer>
+        LIGA CAIXABANK · COMPETICIÓN OFICIAL · 18 CLUBES
+    </footer>
 
-            currentNewsIndex = (currentNewsIndex + direction + totalNews) % totalNews;
-
-            const nextSlide = document.getElementById(`news-${currentNewsIndex}`);
-            const animationClass = direction > 0 ? 'slide-up' : 'slide-down';
-            
-            nextSlide.classList.add('active', animationClass);
-        }
-
-        // Avance automático cada 15 segundos
-        setInterval(() => {
-            changeNewsSlide(1);
-        }, 15000);
-    </script>
 </body>
 </html>
