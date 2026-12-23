@@ -373,6 +373,103 @@ nav a.active {
 
         .team-link:hover { color: var(--cb-blue); }
 
+/* NUEVA CLASIFICACIÓN: FASE REGULAR */
+
+#clasificacion {
+    overflow-x: auto;
+    background: linear-gradient(145deg, #17243b, #101827);
+    border: 1px solid #293d5c;
+    border-radius: 14px;
+}
+
+#clasificacion h2 {
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    margin-bottom: 16px;
+}
+
+table.clasificacion-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.78rem;
+}
+
+table.clasificacion-table th {
+    background: #0c1525;
+    color: #9EB3CC;
+    padding: 11px 4px;
+    font-size: 0.68rem;
+    font-weight: 800;
+    border-bottom: 1px solid #344966;
+}
+
+table.clasificacion-table td {
+    padding: 9px 4px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    transition: background 0.2s ease;
+}
+
+table.clasificacion-table tbody tr:hover td {
+    background: rgba(255,255,255,0.07);
+}
+
+/* ZONA 1: LUCHA POR EL TÍTULO */
+table.clasificacion-table tbody tr:nth-child(-n+6) td {
+    background-color: rgba(19,184,200,0.055);
+}
+
+/* ZONA 2: LUCHA POR EUROPA */
+table.clasificacion-table tbody tr:nth-child(n+7):nth-child(-n+12) td {
+    background-color: rgba(59,130,246,0.055);
+}
+
+/* ZONA 3: LUCHA POR EL DESCENSO */
+table.clasificacion-table tbody tr:nth-child(n+13):nth-child(-n+18) td {
+    background-color: rgba(239,68,68,0.055);
+}
+
+/* SEPARACIÓN ENTRE LAS TRES ZONAS */
+table.clasificacion-table tbody tr:nth-child(7) td,
+table.clasificacion-table tbody tr:nth-child(13) td {
+    border-top: 2px solid #40516b;
+}
+
+.pos-cell {
+    font-size: 0.9rem;
+    font-weight: 900;
+}
+
+.blue-rank-top::before {
+    background-color: #13B8C8;
+    width: 4px;
+}
+
+.blue-rank-mid::before {
+    background-color: #438BFF;
+    width: 4px;
+}
+
+.blue-rank-low::before {
+    background-color: #F06464;
+    width: 4px;
+}
+
+.team-td {
+    gap: 8px;
+}
+
+.team-link {
+    font-size: 0.76rem;
+    font-weight: 750;
+}
+
+.team-link:hover {
+    color: #13B8C8;
+}
+        
         /* CARRUSEL DE ESTADÍSTICAS */
         .stats-header {
             display: flex;
