@@ -350,32 +350,41 @@ nav a.active {
             content: ''; position: absolute; left: 2px; top: 15%; bottom: 15%; width: 4px; background-color: #003366; border-radius: 2px;
         }
 
-        .team-td {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            text-align: left;
-            padding-left: 10px;
-        }
+        /* CLASIFICACIÓN: ESCUDOS Y CLUBES MÁS GRANDES */
 
-        .team-td .team-crest-wrapper {
-            width: 28px !important;
-            height: 28px !important;
-        }
+table.clasificacion-table .team-td {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    text-align: left;
+    padding: 10px 12px;
+}
 
-        .team-td .team-crest-wrapper img, .team-td .team-crest-wrapper svg {
-            max-width: 28px !important;
-            max-height: 28px !important;
-        }
+table.clasificacion-table .team-td .team-crest-wrapper {
+    width: 52px !important;
+    height: 52px !important;
+    min-width: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: rgba(255,255,255,0.06);
+    border-radius: 12px;
+    padding: 4px;
+}
 
-        .team-link {
-            color: var(--cb-white);
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.88rem;
-        }
+table.clasificacion-table .team-td .team-crest-wrapper img,
+table.clasificacion-table .team-td .team-crest-wrapper svg {
+    max-width: 46px !important;
+    max-height: 46px !important;
+    object-fit: contain;
+}
 
-        .team-link:hover { color: var(--cb-blue); }
+table.clasificacion-table .team-link {
+    font-size: 0.95rem;
+    font-weight: 800;
+    line-height: 1.3;
+}
 
 /* NUEVA CLASIFICACIÓN: FASE REGULAR */
 
