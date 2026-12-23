@@ -764,3 +764,168 @@
         grid-template-columns: 1fr;
     }
 }
+
+/* =========================================
+   AD VALLECAS — PLANTILLA
+========================================= */
+
+.squad-page {
+    color: #f4f7fc;
+}
+
+.squad-header {
+    margin: 35px 0 25px;
+}
+
+.squad-header h1 {
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 900;
+    margin: 8px 0;
+    letter-spacing: -1.8px;
+}
+
+.squad-header p {
+    color: #aab6c8;
+    margin: 0;
+}
+
+.squad-overview {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin: 28px 0;
+}
+
+.squad-stat {
+    background: #111c30;
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 14px;
+    padding: 20px;
+}
+
+.squad-stat span {
+    display: block;
+    color: #9aa9bd;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.squad-stat strong {
+    font-size: 29px;
+    font-weight: 900;
+}
+
+.squad-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: 30px 0 18px;
+}
+
+.squad-filter {
+    border: 1px solid rgba(255,255,255,.12);
+    background: #111c30;
+    color: #b8c4d5;
+    padding: 11px 17px;
+    border-radius: 8px;
+    font-weight: 800;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.squad-filter.active {
+    background: #e52b3a;
+    border-color: #e52b3a;
+    color: white;
+}
+
+.squad-table-wrap {
+    overflow-x: auto;
+    background: #111c30;
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 14px;
+}
+
+.squad-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 760px;
+    text-align: left;
+}
+
+.squad-table th {
+    padding: 16px 14px;
+    color: #91a1b8;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-bottom: 1px solid rgba(255,255,255,.1);
+}
+
+.squad-table td {
+    padding: 15px 14px;
+    border-bottom: 1px solid rgba(255,255,255,.06);
+    font-size: 13px;
+}
+
+.squad-table tr:last-child td {
+    border-bottom: none;
+}
+
+.squad-table tbody tr:hover {
+    background: rgba(229,43,58,.07);
+}
+
+.squad-number {
+    color: #d4af37;
+    font-weight: 900;
+    font-size: 15px !important;
+    width: 55px;
+}
+
+.squad-player {
+    font-weight: 800;
+    color: #f4f7fc;
+}
+
+.squad-position {
+    color: #aab6c8;
+    font-weight: 700;
+}
+
+.squad-ovr {
+    font-size: 17px !important;
+    font-weight: 900;
+}
+
+.squad-tag {
+    display: inline-block;
+    padding: 5px 8px;
+    border-radius: 5px;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: .4px;
+    background: rgba(212,175,55,.13);
+    color: #e4c66d;
+}
+
+.squad-tag.foreign {
+    background: rgba(229,43,58,.13);
+    color: #ff8790;
+}
+
+@media (max-width: 700px) {
+    .squad-overview {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .squad-stat {
+        padding: 15px;
+    }
+
+    .squad-stat strong {
+        font-size: 24px;
+    }
+}
