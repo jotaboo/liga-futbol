@@ -36,86 +36,97 @@
         }
 
         header {
-            background: linear-gradient(135deg, #080808 0%, #1a1a1a 100%);
-            border-bottom: 3px solid var(--cb-blue);
-            padding: 12px 15px;
-            text-align: center;
-        }
+    background: linear-gradient(120deg, #101b35 0%, #172b50 60%, #123d58 100%);
+    border-bottom: 3px solid #13B8C8;
+    padding: 22px 24px;
+    position: relative;
+    overflow: hidden;
+}
 
         .header-container {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    max-width: 1300px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
 
         .header-logo {
-            max-height: 38px !important;
-            width: auto !important;
-            object-fit: contain;
-        }
+    max-height: 65px !important;
+    width: auto !important;
+    object-fit: contain;
+}
 
         header h1 {
-            color: var(--cb-white);
-            font-size: 1.3rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
+    color: #FFFFFF;
+    font-size: 2rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
 
         nav {
-            background-color: #0d0d0d;
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 8px;
-            padding: 8px;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            border-bottom: 1px solid #2a2a2a;
-        }
+    background: #0D1528;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 13px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid #263957;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.2);
+}
 
         nav a {
-            color: #aaa;
-            text-decoration: none;
-            font-weight: 600;
-            padding: 5px 12px;
-            border-radius: 4px;
-            font-size: 0.8rem;
-            transition: all 0.2s;
-        }
+    color: #B8C5D9;
+    text-decoration: none;
+    font-weight: 700;
+    padding: 10px 17px;
+    border-radius: 8px;
+    font-size: 0.83rem;
+    transition: all 0.25s ease;
+}
 
-        nav a:hover, nav a.active {
-            background-color: var(--cb-blue);
-            color: var(--cb-white);
-        }
+        nav a:hover,
+nav a.active {
+    background: linear-gradient(135deg, #087FAE, #13B8C8);
+    color: #FFFFFF;
+    transform: translateY(-2px);
+}
 
-        .container {
-            max-width: 1200px;
-            margin: 15px auto;
-            padding: 0 10px;
-        }
+       @media (max-width: 600px) {
+    header {
+        padding: 17px 12px;
+    }
 
-        .card {
-            background: var(--cb-card);
-            border-radius: 8px;
-            padding: 15px;
-            margin-bottom: 15px;
-            border: 1px solid #2a2a2a;
-        }
+    .header-container {
+        gap: 10px;
+    }
 
-        h2 {
-            color: var(--cb-white);
-            font-size: 0.95rem;
-            margin-bottom: 12px;
-            border-left: 3px solid var(--cb-blue);
-            padding-left: 8px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
+    .header-logo {
+        max-height: 45px !important;
+    }
+
+    header h1 {
+        font-size: 1.25rem;
+    }
+
+    nav {
+        gap: 5px;
+        padding: 9px 5px;
+    }
+
+    nav a {
+        padding: 8px 10px;
+        font-size: 0.72rem;
+    }
+}
 
         /* CARRUSEL DE PRÓXIMA JORNADA SUPERIOR */
         .slider-container {
