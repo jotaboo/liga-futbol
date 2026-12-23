@@ -413,3 +413,341 @@
         padding: 15px;
     }
 }
+
+
+/* ==========================================
+   AD VALLECAS — IDENTIDAD VISUAL OFICIAL
+   ROJO · BLANCO · AZUL NOCHE · DORADO
+========================================== */
+
+.vallecas-page {
+    --club-red: #E52B3A;
+    --club-white: #FFFFFF;
+    --club-navy: #101827;
+    --club-gold: #D4AF37;
+    --club-panel: #172235;
+    --club-muted: #9BA9BD;
+
+    background: var(--club-navy);
+}
+
+/* CONTENEDOR */
+
+.vallecas-container {
+    max-width: 1380px;
+}
+
+/* CABECERA PRINCIPAL */
+
+.vallecas-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 38px 42px 0;
+    border: 1px solid rgba(212,175,55,0.2);
+    border-radius: 22px;
+    background:
+        radial-gradient(circle at 85% 30%, rgba(229,43,58,0.19), transparent 28%),
+        linear-gradient(125deg, #172235, #101827 70%);
+}
+
+.vallecas-hero::after {
+    content: "";
+    position: absolute;
+    width: 340px;
+    height: 340px;
+    right: -100px;
+    top: 100px;
+    border: 1px solid rgba(212,175,55,0.12);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.vallecas-hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.vallecas-kicker {
+    color: var(--club-gold);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.vallecas-season {
+    color: var(--club-muted);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.vallecas-identity {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 38px;
+    padding: 55px 0;
+}
+
+.vallecas-crest-box {
+    width: 190px;
+    height: 190px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    border: 1px solid rgba(212,175,55,0.35);
+    border-radius: 25px;
+    background: rgba(255,255,255,0.045);
+    box-shadow: 0 15px 45px rgba(0,0,0,0.25);
+}
+
+.vallecas-crest-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.vallecas-title {
+    min-width: 0;
+}
+
+.vallecas-overline {
+    color: var(--club-gold);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.vallecas-title h1 {
+    margin-top: 12px;
+    color: var(--club-white);
+    font-size: clamp(42px, 6vw, 76px);
+    line-height: 1;
+    font-weight: 900;
+    letter-spacing: -3px;
+}
+
+.vallecas-title h1 span {
+    color: var(--club-red);
+}
+
+.vallecas-title p {
+    margin-top: 17px;
+    color: var(--club-muted);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+/* INFORMACIÓN DEL ESTADIO */
+
+.vallecas-hero-bottom {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid rgba(255,255,255,0.09);
+}
+
+.vallecas-hero-bottom div {
+    padding: 22px 18px 22px 0;
+}
+
+.vallecas-hero-bottom div + div {
+    padding-left: 25px;
+    border-left: 1px solid rgba(255,255,255,0.09);
+}
+
+.vallecas-hero-bottom span {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--club-gold);
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+}
+
+.vallecas-hero-bottom strong {
+    color: var(--club-white);
+    font-size: 13px;
+    font-weight: 800;
+}
+
+/* NAVEGACIÓN INTERNA */
+
+.vallecas-subnav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 25px 0 40px;
+    padding: 9px;
+    overflow-x: auto;
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 12px;
+    background: #141F31;
+}
+
+.vallecas-subnav a {
+    padding: 12px 19px;
+    border-radius: 8px;
+    color: var(--club-muted);
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+    transition: 0.2s;
+}
+
+.vallecas-subnav a:hover {
+    color: var(--club-white);
+    background: rgba(229,43,58,0.15);
+}
+
+/* SECCIONES */
+
+.vallecas-section {
+    margin-top: 42px;
+    scroll-margin-top: 25px;
+}
+
+.vallecas-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.vallecas-section-kicker {
+    color: var(--club-gold);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.vallecas-section-heading h2 {
+    margin-top: 8px;
+    color: var(--club-white);
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: -0.8px;
+}
+
+.vallecas-section-number {
+    color: rgba(212,175,55,0.35);
+    font-size: 35px;
+    font-weight: 900;
+}
+
+/* TARJETAS */
+
+.vallecas-club-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.vallecas-club-card,
+.vallecas-placeholder {
+    padding: 27px;
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 15px;
+    background: var(--club-panel);
+}
+
+.vallecas-club-card {
+    border-top: 2px solid var(--club-red);
+}
+
+.vallecas-club-card span,
+.vallecas-placeholder > span {
+    color: var(--club-gold);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+}
+
+.vallecas-club-card h3,
+.vallecas-placeholder h3 {
+    margin-top: 13px;
+    color: var(--club-white);
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.vallecas-club-card p,
+.vallecas-placeholder p {
+    margin-top: 10px;
+    color: var(--club-muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.vallecas-placeholder {
+    border-top: 2px solid var(--club-gold);
+}
+
+.vallecas-placeholder h3 {
+    font-size: 22px;
+}
+
+.vallecas-page footer {
+    margin-top: 65px;
+    border-top-color: rgba(212,175,55,0.18);
+}
+
+/* ADAPTACIÓN MÓVIL */
+
+@media (max-width: 750px) {
+
+    .vallecas-hero {
+        padding: 25px 20px 0;
+    }
+
+    .vallecas-identity {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 25px;
+        padding: 35px 0;
+    }
+
+    .vallecas-crest-box {
+        width: 135px;
+        height: 135px;
+    }
+
+    .vallecas-title h1 {
+        font-size: 43px;
+        letter-spacing: -2px;
+    }
+
+    .vallecas-title p {
+        font-size: 10px;
+    }
+
+    .vallecas-hero-bottom {
+        grid-template-columns: 1fr;
+    }
+
+    .vallecas-hero-bottom div,
+    .vallecas-hero-bottom div + div {
+        padding: 15px 0;
+        border-left: none;
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .vallecas-club-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .vallecas-section-heading h2 {
+        font-size: 23px;
+    }
+
+    .vallecas-subnav {
+        margin-bottom: 30px;
+    }
+}
