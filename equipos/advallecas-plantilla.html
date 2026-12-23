@@ -16,41 +16,322 @@
 
 <body class="vallecas-page">
 
-    <header class="topbar">
-        <a href="../index.html" class="brand">
-            <div class="brand-mark">LC</div>
-            <div>LIGA <span>CAIXABANK</span></div>
-        </a>
-        <div class="sponsor">PATROCINADOR PRINCIPAL · CaixaBank</div>
-    </header>
+<header class="topbar">
+    <a href="../index.html" class="brand">
+        <div class="brand-mark">LC</div>
+        <div>LIGA <span>CAIXABANK</span></div>
+    </a>
+    <div class="sponsor">PATROCINADOR PRINCIPAL · CaixaBank</div>
+</header>
 
-    <nav class="navigation">
-        <a href="../index.html">Inicio</a>
-        <a href="../index.html#calendario">Calendario</a>
-        <a href="../index.html#clasificacion">Clasificación</a>
-        <a href="../index.html#estadisticas">Estadísticas</a>
-        <a href="../index.html#equipos" class="active">Equipos</a>
-    </nav>
+<nav class="navigation">
+    <a href="../index.html">Inicio</a>
+    <a href="../index.html#calendario">Calendario</a>
+    <a href="../index.html#clasificacion">Clasificación</a>
+    <a href="../index.html#estadisticas">Estadísticas</a>
+    <a href="../index.html#equipos" class="active">Equipos</a>
+</nav>
 
-    <main class="container vallecas-container">
+<main class="container vallecas-container">
 
-        <section class="vallecas-section">
-            <span class="vallecas-section-kicker">PRIMER EQUIPO · AD VALLECAS</span>
-            <h1>La plantilla.</h1>
-            <p>Los futbolistas que defienden nuestros colores.</p>
-        </section>
+    <section class="squad-header">
+        <span class="vallecas-section-kicker">PRIMER EQUIPO · TEMPORADA OFICIAL</span>
+        <h1>La plantilla.</h1>
+        <p>Los 24 futbolistas que defienden nuestros colores.</p>
+    </section>
 
-        <section class="vallecas-placeholder">
-            <span>PLANTILLA OFICIAL</span>
-            <h2>25 jugadores</h2>
-            <p>Temporada oficial · Liga CaixaBank</p>
-        </section>
+    <section class="squad-overview">
+        <div class="squad-stat">
+            <span>JUGADORES</span>
+            <strong>24</strong>
+        </div>
+        <div class="squad-stat">
+            <span>OVR MEDIO</span>
+            <strong>73,5</strong>
+        </div>
+        <div class="squad-stat">
+            <span>EDAD MEDIA</span>
+            <strong>25,2</strong>
+        </div>
+        <div class="squad-stat">
+            <span>PORTEROS</span>
+            <strong>3</strong>
+        </div>
+    </section>
 
-    </main>
+    <div class="squad-filters">
+        <button class="squad-filter active" data-filter="all">TODOS (24)</button>
+        <button class="squad-filter" data-filter="POR">PORTEROS (3)</button>
+        <button class="squad-filter" data-filter="DEF">DEFENSAS (8)</button>
+        <button class="squad-filter" data-filter="MED">CENTROCAMPISTAS (6)</button>
+        <button class="squad-filter" data-filter="DEL">DELANTEROS (7)</button>
+    </div>
 
-    <footer>
-        LIGA CAIXABANK · AD VALLECAS
-    </footer>
+    <div class="squad-table-wrap">
+        <table class="squad-table">
+            <thead>
+                <tr>
+                    <th>DOR.</th>
+                    <th>FUTBOLISTA</th>
+                    <th>POS.</th>
+                    <th>EDAD</th>
+                    <th>NACIONALIDAD</th>
+                    <th>OVR</th>
+                    <th>CONDICIÓN</th>
+                </tr>
+            </thead>
+            <tbody id="squad-list">
+
+                <tr data-position="POR">
+                    <td class="squad-number">1</td>
+                    <td class="squad-player">Mateo Salgado</td>
+                    <td class="squad-position">POR</td>
+                    <td>27</td>
+                    <td>España / Argentina</td>
+                    <td class="squad-ovr">76</td>
+                    <td><span class="squad-tag">FORMADO ESPAÑA</span></td>
+                </tr>
+                <tr data-position="POR">
+                    <td class="squad-number">13</td>
+                    <td class="squad-player">Kacper Zieliński</td>
+                    <td class="squad-position">POR</td>
+                    <td>25</td>
+                    <td>Polonia</td>
+                    <td class="squad-ovr">72</td>
+                    <td>—</td>
+                </tr>
+                <tr data-position="POR">
+                    <td class="squad-number">25</td>
+                    <td class="squad-player">Youssef Benali</td>
+                    <td class="squad-position">POR</td>
+                    <td>21</td>
+                    <td>Marruecos / Francia</td>
+                    <td class="squad-ovr">68</td>
+                    <td>—</td>
+                </tr>
+
+                <tr data-position="DEF">
+                    <td class="squad-number">2</td>
+                    <td class="squad-player">Iker Echeverría</td>
+                    <td class="squad-position">LD</td>
+                    <td>24</td>
+                    <td>España</td>
+                    <td class="squad-ovr">75</td>
+                    <td><span class="squad-tag">FORMADO CLUB</span></td>
+                </tr>
+                <tr data-position="DEF">
+                    <td class="squad-number">22</td>
+                    <td class="squad-player">Diogo Peixoto</td>
+                    <td class="squad-position">LD</td>
+                    <td>22</td>
+                    <td>Portugal / Cabo Verde</td>
+                    <td class="squad-ovr">71</td>
+                    <td>—</td>
+                </tr>
+                <tr data-position="DEF">
+                    <td class="squad-number">4</td>
+                    <td class="squad-player">Goran Kovačević</td>
+                    <td class="squad-position">DFC</td>
+                    <td>28</td>
+                    <td>Croacia / Bosnia y Herzegovina</td>
+                    <td class="squad-ovr">76</td>
+                    <td>—</td>
+                </tr>
+                <tr data-position="DEF">
+                    <td class="squad-number">5</td>
+                    <td class="squad-player">Álvaro Mendizábal</td>
+                    <td class="squad-position">DFC</td>
+                    <td>26</td>
+                    <td>España</td>
+                    <td class="squad-ovr">75</td>
+                    <td><span class="squad-tag">FORMADO CLUB</span></td>
+                </tr>
+                <tr data-position="DEF">
+                    <td class="squad-number">15</td>
+                    <td class="squad-player">Moussa Diarra</td>
+                    <td class="squad-position">DFC</td>
+                    <td>23</td>
+                    <td>Malí / Bélgica</td>
+                    <td class="squad-ovr">73</td>
+                    <td>—</td>
+                </tr>
+                <tr data-position="DEF">
+                    <td class="squad-number">24</td>
+                    <td class="squad-player">Tommaso Bellini</td>
+                    <td class="squad-position">DFC</td>
+                    <td>19</td>
+                    <td>Italia</td>
+                    <td class="squad-ovr">69</td>
+                    <td>—</td>
+                </tr>
+                <tr data-position="DEF">
+                    <td class="squad-number">3</td>
+                    <td class="squad-player">Adrián Villalba</td>
+                    <td class="squad-position">LI</td>
+                    <td>25</td>
+                    <td>España</td>
+                    <td class="squad-ovr">74</td>
+                    <td><span class="squad-tag">FORMADO CLUB</span></td>
+                </tr>
+                <tr data-position="DEF">
+                    <td class="squad-number">12</td>
+                    <td class="squad-player">Liam Gallagher-O'Connor</td>
+                    <td class="squad-position">LI</td>
+                    <td>20</td>
+                    <td>Irlanda / Inglaterra</td>
+                    <td class="squad-ovr">70</td>
+                    <td>—</td>
+                </tr>
+
+                <tr data-position="MED">
+                    <td class="squad-number">6</td>
+                    <td class="squad-player">Kwame Mensah</td>
+                    <td class="squad-position">MCD</td>
+                    <td>26</td>
+                    <td>Ghana / Países Bajos</td>
+                    <td class="squad-ovr">75</td>
+                    <td>—</td>
+                </tr>
+                <tr data-position="MED">
+                    <td class="squad-number">16</td>
+                    <td class="squad-player">Borja Lázaro</td>
+                    <td class="squad-position">MCD</td>
+                    <td>29</td>
+                    <td>España</td>
+                    <td class="squad-ovr">72</td>
+                    <td><span class="squad-tag">FORMADO ESPAÑA</span></td>
+                </tr>
+                <tr data-position="MED">
+                    <td class="squad-number">8</td>
+                    <td class="squad-player">Nenad Stojković</td>
+                    <td class="squad-position">MC</td>
+                    <td>27</td>
+                    <td>Serbia</td>
+                    <td class="squad-ovr">76</td>
+                    <td><span class="squad-tag foreign">EXTRACOMUNITARIO</span></td>
+                </tr>
+                <tr data-position="MED">
+                    <td class="squad-number">14</td>
+                    <td class="squad-player">Pablo Cifuentes</td>
+                    <td class="squad-position">MC</td>
+                    <td>24</td>
+                    <td>España</td>
+                    <td class="squad-ovr">74</td>
+                    <td><span class="squad-tag">FORMADO CLUB</span></td>
+                </tr>
+                <tr data-position="MED">
+                    <td class="squad-number">21</td>
+                    <td class="squad-player">Einar Lindqvist</td>
+                    <td class="squad-position">MC</td>
+                    <td>21</td>
+                    <td>Suecia</td>
+                    <td class="squad-ovr">70</td>
+                    <td>—</td>
+                </tr>
+                <tr data-position="MED">
+                    <td class="squad-number">10</td>
+                    <td class="squad-player">Tariq Al-Mansoor</td>
+                    <td class="squad-position">MCO</td>
+                    <td>25</td>
+                    <td>Emiratos Árabes / España</td>
+                    <td class="squad-ovr">75</td>
+                    <td><span class="squad-tag">FORMADO ESPAÑA</span></td>
+                </tr>
+
+                <tr data-position="DEL">
+                    <td class="squad-number">7</td>
+                    <td class="squad-player">Kenji Takahashi</td>
+                    <td class="squad-position">MD</td>
+                    <td>26</td>
+                    <td>Japón</td>
+                    <td class="squad-ovr">74</td>
+                    <td><span class="squad-tag foreign">EXTRACOMUNITARIO</span></td>
+                </tr>
+                <tr data-position="DEL">
+                    <td class="squad-number">11</td>
+                    <td class="squad-player">Valentín Quiroga</td>
+                    <td class="squad-position">MI</td>
+                    <td>27</td>
+                    <td>Argentina / Italia</td>
+                    <td class="squad-ovr">75</td>
+                    <td>—</td>
+                </tr>
+                <tr data-position="DEL">
+                    <td class="squad-number">18</td>
+                    <td class="squad-player">Clément Deschamps</td>
+                    <td class="squad-position">MI</td>
+                    <td>23</td>
+                    <td>Francia</td>
+                    <td class="squad-ovr">71</td>
+                    <td>—</td>
+                </tr>
+                <tr data-position="DEL">
+                    <td class="squad-number">17</td>
+                    <td class="squad-player">Chukwuma Eze</td>
+                    <td class="squad-position">ED</td>
+                    <td>24</td>
+                    <td>Nigeria / Alemania</td>
+                    <td class="squad-ovr">74</td>
+                    <td>—</td>
+                </tr>
+                <tr data-position="DEL">
+                    <td class="squad-number">19</td>
+                    <td class="squad-player">Dani Peralta</td>
+                    <td class="squad-position">EI</td>
+                    <td>28</td>
+                    <td>España / Colombia</td>
+                    <td class="squad-ovr">73</td>
+                    <td><span class="squad-tag">FORMADO ESPAÑA</span></td>
+                </tr>
+                <tr data-position="DEL">
+                    <td class="squad-number">9</td>
+                    <td class="squad-player">Haris Hadžić</td>
+                    <td class="squad-position">DC</td>
+                    <td>29</td>
+                    <td>Bosnia y Herzegovina / Suiza</td>
+                    <td class="squad-ovr">76</td>
+                    <td>—</td>
+                </tr>
+                <tr data-position="DEL">
+                    <td class="squad-number">20</td>
+                    <td class="squad-player">Sebastián Arancibia</td>
+                    <td class="squad-position">SD</td>
+                    <td>31</td>
+                    <td>Chile / España</td>
+                    <td class="squad-ovr">73</td>
+                    <td><span class="squad-tag">FORMADO ESPAÑA</span></td>
+                </tr>
+
+            </tbody>
+        </table>
+    </div>
+
+</main>
+
+<footer>
+    LIGA CAIXABANK · AD VALLECAS
+</footer>
+
+<script>
+const filters = document.querySelectorAll(".squad-filter");
+const players = document.querySelectorAll("#squad-list tr");
+
+filters.forEach(filter => {
+    filter.addEventListener("click", () => {
+        filters.forEach(button => button.classList.remove("active"));
+        filter.classList.add("active");
+
+        const selected = filter.dataset.filter;
+
+        players.forEach(player => {
+            player.style.display =
+                selected === "all" || player.dataset.position === selected
+                ? ""
+                : "none";
+        });
+    });
+});
+</script>
 
 </body>
 </html>
