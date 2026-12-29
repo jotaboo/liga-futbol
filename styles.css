@@ -1018,3 +1018,403 @@ a.brand.brand-logo:hover {
         min-width: 145px;
     }
 }
+
+/* =====================================================
+   VALLECAS CF — NUEVA IDENTIDAD VISUAL
+   ===================================================== */
+
+.vll-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 32px;
+    margin-bottom: 28px;
+    color: #FFFFFF;
+    border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 20px;
+    background:
+        radial-gradient(circle at 88% 5%, rgba(255,255,255,0.09), transparent 25%),
+        linear-gradient(110deg,
+            #C51E32 0%,
+            #A51B2D 34%,
+            #591923 68%,
+            #171717 100%);
+    box-shadow: 0 18px 45px rgba(0,0,0,0.22);
+}
+
+/* Cabecera superior */
+
+.vll-hero-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 30px;
+}
+
+.vll-kicker,
+.vll-badge {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.vll-kicker {
+    color: rgba(255,255,255,0.85);
+}
+
+.vll-badge {
+    padding: 9px 14px;
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 30px;
+    background: rgba(0,0,0,0.12);
+}
+
+/* Identidad principal */
+
+.vll-main-identity {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 32px;
+}
+
+.vll-crest {
+    width: 175px;
+    height: 175px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 18px;
+    background: rgba(23,23,23,0.30);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.16);
+}
+
+.vll-crest img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.vll-main-info {
+    min-width: 0;
+}
+
+.vll-location {
+    display: block;
+    margin-bottom: 7px;
+    color: rgba(255,255,255,0.78);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.vll-main-info h1 {
+    margin: 0;
+    color: #FFFFFF;
+    font-size: clamp(36px, 5vw, 58px);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -2.5px;
+}
+
+.vll-main-info h1 span {
+    color: #FFFFFF;
+}
+
+.vll-main-info h2 {
+    margin: 12px 0 0;
+    color: rgba(255,255,255,0.88);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+.vll-motto {
+    margin: 18px 0 16px;
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.1px;
+}
+
+/* Colores corporativos */
+
+.vll-colors {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.vll-color-dot {
+    display: block;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.65);
+    box-shadow: 0 3px 8px rgba(0,0,0,0.18);
+}
+
+.vll-color-dot.red {
+    background: #C51E32;
+}
+
+.vll-color-dot.white {
+    background: #FFFFFF;
+}
+
+.vll-color-dot.black {
+    background: #171717;
+}
+
+/* Datos institucionales */
+
+.vll-facts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid rgba(255,255,255,0.24);
+    border-bottom: 1px solid rgba(255,255,255,0.18);
+    padding: 21px 0;
+    margin-bottom: 28px;
+}
+
+.vll-fact {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 0 20px;
+    border-right: 1px solid rgba(255,255,255,0.20);
+}
+
+.vll-fact:first-child {
+    padding-left: 0;
+}
+
+.vll-fact:last-child {
+    border-right: none;
+}
+
+.vll-fact span {
+    color: rgba(255,255,255,0.68);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+}
+
+.vll-fact strong {
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+/* Equipaciones */
+
+.vll-kits-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 17px;
+}
+
+.vll-kits-heading > div > span {
+    color: rgba(255,255,255,0.65);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.vll-kits-heading h2 {
+    margin: 5px 0 0;
+    color: #FFFFFF;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.vll-kits-season {
+    color: rgba(255,255,255,0.65);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.vll-kits-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.vll-kit {
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.19);
+    border-radius: 13px;
+    background: rgba(23,23,23,0.38);
+    transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.vll-kit:hover {
+    transform: translateY(-4px);
+    background: rgba(23,23,23,0.55);
+}
+
+.vll-kit-image {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 10px;
+    background: rgba(255,255,255,0.94);
+}
+
+.vll-kit-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.vll-kit-info {
+    position: relative;
+    padding: 14px;
+}
+
+.vll-kit-info > span {
+    color: #F08B99;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.vll-kit-info h3 {
+    margin: 5px 0;
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.vll-kit-info p {
+    margin: 0;
+    color: rgba(255,255,255,0.65);
+    font-size: 11px;
+}
+
+/* Adaptación a pantallas medianas */
+
+@media (max-width: 850px) {
+    .vll-facts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: 20px;
+    }
+
+    .vll-fact:nth-child(2) {
+        border-right: none;
+    }
+
+    .vll-fact:nth-child(3) {
+        padding-left: 0;
+    }
+}
+
+/* Adaptación a móviles */
+
+@media (max-width: 600px) {
+    .vll-hero {
+        padding: 20px;
+        border-radius: 15px;
+    }
+
+    .vll-hero-top {
+        align-items: flex-start;
+        margin-bottom: 24px;
+    }
+
+    .vll-kicker {
+        max-width: 180px;
+        line-height: 1.5;
+    }
+
+    .vll-badge {
+        font-size: 8px;
+        padding: 7px 9px;
+    }
+
+    .vll-main-identity {
+        align-items: flex-start;
+        gap: 17px;
+    }
+
+    .vll-crest {
+        width: 105px;
+        height: 125px;
+        padding: 9px;
+    }
+
+    .vll-main-info h1 {
+        font-size: 34px;
+        letter-spacing: -1.5px;
+    }
+
+    .vll-main-info h2 {
+        font-size: 9px;
+        line-height: 1.5;
+        letter-spacing: 0.8px;
+    }
+
+    .vll-motto {
+        font-size: 10px;
+        line-height: 1.5;
+    }
+
+    .vll-facts {
+        gap: 18px 0;
+        padding: 18px 0;
+    }
+
+    .vll-fact {
+        padding: 0 10px;
+    }
+
+    .vll-fact strong {
+        font-size: 11px;
+    }
+
+    .vll-kits-heading h2 {
+        font-size: 18px;
+    }
+
+    .vll-kits-season {
+        font-size: 8px;
+    }
+
+    .vll-kits-grid {
+        gap: 8px;
+    }
+
+    .vll-kit-info {
+        padding: 9px;
+    }
+
+    .vll-kit-info h3 {
+        font-size: 10px;
+        line-height: 1.4;
+    }
+
+    .vll-kit-info p {
+        font-size: 9px;
+    }
+}
+
+@media (max-width: 380px) {
+    .vll-main-identity {
+        flex-direction: column;
+    }
+
+    .vll-crest {
+        width: 115px;
+        height: 125px;
+    }
+}
