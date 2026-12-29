@@ -1515,3 +1515,357 @@ a.brand.brand-logo:hover {
         height: 145px;
     }
 }
+
+/* =====================================================
+   AE BARCELONA — IDENTIDAD VISUAL
+   ===================================================== */
+
+.aeb-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 32px;
+    margin-bottom: 28px;
+    color: #FFFFFF;
+    border: 1px solid rgba(214,180,117,0.28);
+    border-radius: 20px;
+    background:
+        radial-gradient(circle at 88% 5%, rgba(214,180,117,0.10), transparent 25%),
+        linear-gradient(110deg,
+            #142B4A 0%,
+            #1C2A43 36%,
+            #541D38 70%,
+            #941B3D 100%);
+    box-shadow: 0 18px 45px rgba(0,0,0,0.22);
+}
+
+/* Cabecera superior */
+
+.aeb-hero-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 30px;
+}
+
+.aeb-kicker {
+    color: rgba(255,255,255,0.85);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.aeb-badge {
+    padding: 12px 21px;
+    border: 1px solid rgba(214,180,117,0.65);
+    border-radius: 30px;
+    background: rgba(20,43,74,0.45);
+    color: #D6B475;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+/* Identidad principal */
+
+.aeb-main-identity {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 32px;
+}
+
+.aeb-crest {
+    width: 205px;
+    height: 205px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    border: 1px solid rgba(214,180,117,0.45);
+    border-radius: 18px;
+    background: rgba(20,43,74,0.42);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.18);
+}
+
+.aeb-crest img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.aeb-main-info {
+    min-width: 0;
+}
+
+.aeb-main-info h1 {
+    margin: 0;
+    color: #FFFFFF;
+    font-size: clamp(36px, 5vw, 58px);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -2.5px;
+}
+
+.aeb-main-info h2 {
+    margin: 12px 0 0;
+    color: rgba(255,255,255,0.88);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.aeb-motto {
+    margin: 18px 0 16px;
+    color: #D6B475;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1.1px;
+}
+
+/* Colores corporativos */
+
+.aeb-colors {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.aeb-color-dot {
+    display: block;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.65);
+    box-shadow: 0 3px 8px rgba(0,0,0,0.18);
+}
+
+.aeb-color-dot.navy {
+    background: #142B4A;
+}
+
+.aeb-color-dot.garnet {
+    background: #941B3D;
+}
+
+.aeb-color-dot.gold {
+    background: #D6B475;
+}
+
+/* Datos institucionales */
+
+.aeb-facts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid rgba(214,180,117,0.38);
+    border-bottom: 1px solid rgba(214,180,117,0.28);
+    padding: 21px 0;
+    margin-bottom: 28px;
+}
+
+.aeb-fact {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 0 20px;
+    border-right: 1px solid rgba(214,180,117,0.28);
+}
+
+.aeb-fact:first-child {
+    padding-left: 0;
+}
+
+.aeb-fact:last-child {
+    border-right: none;
+}
+
+.aeb-fact span {
+    color: #D6B475;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+}
+
+.aeb-fact strong {
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+/* Equipaciones */
+
+.aeb-kits-heading {
+    display: block;
+    margin-bottom: 17px;
+}
+
+.aeb-kits-heading h2 {
+    margin: 0;
+    color: #FFFFFF;
+    font-size: 23px;
+    font-weight: 900;
+}
+
+.aeb-kits-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.aeb-kit {
+    overflow: hidden;
+    border: 1px solid rgba(214,180,117,0.28);
+    border-radius: 13px;
+    background: rgba(20,43,74,0.52);
+    transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.aeb-kit:hover {
+    transform: translateY(-4px);
+    background: rgba(20,43,74,0.72);
+}
+
+.aeb-kit-image {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 10px;
+    background: rgba(255,255,255,0.96);
+}
+
+.aeb-kit-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.aeb-kit-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 55px;
+    padding: 12px;
+    text-align: center;
+}
+
+.aeb-kit-info h3 {
+    margin: 0;
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 800;
+    text-align: center;
+}
+
+/* Adaptación a pantallas medianas */
+
+@media (max-width: 850px) {
+    .aeb-facts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: 20px;
+    }
+
+    .aeb-fact:nth-child(2) {
+        border-right: none;
+    }
+
+    .aeb-fact:nth-child(3) {
+        padding-left: 0;
+    }
+}
+
+/* Adaptación a móviles */
+
+@media (max-width: 600px) {
+    .aeb-hero {
+        padding: 20px;
+        border-radius: 15px;
+    }
+
+    .aeb-hero-top {
+        align-items: flex-start;
+        margin-bottom: 24px;
+    }
+
+    .aeb-kicker {
+        max-width: 180px;
+        line-height: 1.5;
+    }
+
+    .aeb-badge {
+        font-size: 12px;
+        padding: 10px 15px;
+    }
+
+    .aeb-main-identity {
+        align-items: flex-start;
+        gap: 17px;
+    }
+
+    .aeb-crest {
+        width: 125px;
+        height: 145px;
+        padding: 9px;
+    }
+
+    .aeb-main-info h1 {
+        font-size: 34px;
+        letter-spacing: -1.5px;
+    }
+
+    .aeb-main-info h2 {
+        font-size: 9px;
+        line-height: 1.5;
+        letter-spacing: 0.8px;
+    }
+
+    .aeb-motto {
+        font-size: 10px;
+        line-height: 1.5;
+    }
+
+    .aeb-facts {
+        gap: 18px 0;
+        padding: 18px 0;
+    }
+
+    .aeb-fact {
+        padding: 0 10px;
+    }
+
+    .aeb-fact strong {
+        font-size: 11px;
+    }
+
+    .aeb-kits-heading h2 {
+        font-size: 21px;
+    }
+
+    .aeb-kits-grid {
+        gap: 8px;
+    }
+
+    .aeb-kit-info {
+        min-height: 60px;
+        padding: 8px 5px;
+    }
+
+    .aeb-kit-info h3 {
+        font-size: 10px;
+    }
+}
+
+@media (max-width: 380px) {
+    .aeb-main-identity {
+        flex-direction: column;
+    }
+
+    .aeb-crest {
+        width: 125px;
+        height: 145px;
+    }
+}
