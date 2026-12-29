@@ -1418,3 +1418,100 @@ a.brand.brand-logo:hover {
         height: 125px;
     }
 }
+
+/* =====================================================
+   VALLECAS CF — AJUSTES DE IDENTIDAD
+   ===================================================== */
+
+/* Escudo más grande y protagonista */
+
+.vll-crest {
+    width: 205px;
+    height: 205px;
+    padding: 10px;
+}
+
+/* Acrónimo superior */
+
+.vll-badge {
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    padding: 12px 21px;
+    border: 1px solid rgba(255,255,255,0.55);
+    background: rgba(23,23,23,0.25);
+}
+
+/* Título de equipaciones */
+
+.vll-kits-heading {
+    display: block;
+    margin-bottom: 17px;
+}
+
+.vll-kits-heading h2 {
+    margin: 0;
+    color: #FFFFFF;
+    font-size: 23px;
+    font-weight: 900;
+}
+
+/* Eliminar elementos antiguos */
+
+.vll-kits-heading > div > span,
+.vll-kits-season {
+    display: none;
+}
+
+/* Textos de las equipaciones */
+
+.vll-kit-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 55px;
+    padding: 12px;
+    text-align: center;
+}
+
+.vll-kit-info h3 {
+    margin: 0;
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 800;
+    text-align: center;
+}
+
+/* Adaptación móvil */
+
+@media (max-width: 600px) {
+    .vll-crest {
+        width: 125px;
+        height: 145px;
+    }
+
+    .vll-badge {
+        font-size: 12px;
+        padding: 10px 15px;
+    }
+
+    .vll-kits-heading h2 {
+        font-size: 21px;
+    }
+
+    .vll-kit-info {
+        min-height: 60px;
+        padding: 8px 5px;
+    }
+
+    .vll-kit-info h3 {
+        font-size: 10px;
+    }
+}
+
+@media (max-width: 380px) {
+    .vll-crest {
+        width: 125px;
+        height: 145px;
+    }
+}
