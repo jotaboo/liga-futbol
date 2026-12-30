@@ -2219,3 +2219,334 @@ a.brand.brand-logo:hover {
 .castrelos-page .vll-kit-image img {
     object-fit: contain;
 }
+
+/* =========================================
+   DEPORTIVO BARAKALDO
+   Identidad: Amarillo · Negro · Marrón
+========================================= */
+
+.barakaldo-page {
+    --dba-yellow: #F5C400;
+    --dba-black: #17191E;
+    --dba-brown: #B77A45;
+}
+
+/* CABECERA PRINCIPAL */
+
+.dba-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 38px;
+    border: 1px solid rgba(245,196,0,.25);
+    border-radius: 22px;
+    background:
+        radial-gradient(circle at 85% 15%, rgba(245,196,0,.17), transparent 30%),
+        linear-gradient(120deg, #29251B 0%, #17191E 58%, #35251C 100%);
+    box-shadow: 0 15px 40px rgba(0,0,0,.2);
+}
+
+.dba-hero-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.dba-kicker {
+    padding: 8px 13px;
+    border-radius: 30px;
+    background: rgba(245,196,0,.12);
+    color: var(--dba-yellow);
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.dba-badge {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid rgba(245,196,0,.5);
+    border-radius: 12px;
+    background: var(--dba-yellow);
+    color: var(--dba-black);
+    font-size: 13px;
+    font-weight: 900;
+}
+
+/* IDENTIDAD DEL CLUB */
+
+.dba-main-identity {
+    display: flex;
+    align-items: center;
+    gap: 38px;
+    margin: 35px 0;
+}
+
+.dba-crest {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 210px;
+    height: 210px;
+    flex-shrink: 0;
+    padding: 10px;
+    border-radius: 18px;
+    background: rgba(255,255,255,.06);
+}
+
+.dba-crest img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.dba-main-info {
+    min-width: 0;
+}
+
+.dba-main-info h1 {
+    color: var(--dba-yellow);
+    font-size: clamp(32px, 5vw, 58px);
+    line-height: 1.05;
+    font-weight: 900;
+    letter-spacing: -2.5px;
+}
+
+.dba-main-info h1 span {
+    color: #FFFFFF;
+}
+
+.dba-main-info h2 {
+    margin-top: 12px;
+    color: rgba(255,255,255,.75);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.dba-motto {
+    margin-top: 22px;
+    color: var(--dba-yellow);
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: .5px;
+}
+
+.dba-colors {
+    display: flex;
+    gap: 9px;
+    margin-top: 20px;
+}
+
+.dba-color-dot {
+    width: 25px;
+    height: 25px;
+    border: 2px solid rgba(255,255,255,.4);
+    border-radius: 50%;
+}
+
+.dba-color-dot.yellow {
+    background: #F5C400;
+}
+
+.dba-color-dot.black {
+    background: #17191E;
+}
+
+.dba-color-dot.brown {
+    background: #B77A45;
+}
+
+/* INFORMACIÓN INSTITUCIONAL */
+
+.dba-facts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0,1fr));
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.dba-fact {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 85px;
+    padding: 17px;
+    border: 1px solid rgba(245,196,0,.17);
+    border-radius: 12px;
+    background: rgba(255,255,255,.045);
+}
+
+.dba-fact span {
+    color: var(--dba-yellow);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.dba-fact strong {
+    margin-top: 9px;
+    color: #FFFFFF;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+/* EQUIPACIONES */
+
+.dba-kits {
+    margin-top: 38px;
+}
+
+.dba-kits-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.dba-kits-heading h2 {
+    color: #FFFFFF;
+    font-size: 20px;
+    font-weight: 900;
+}
+
+.dba-kits-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0,1fr));
+    gap: 16px;
+}
+
+.dba-kit {
+    overflow: hidden;
+    border: 1px solid rgba(245,196,0,.2);
+    border-radius: 14px;
+    background: #FFFFFF;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.dba-kit:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 9px 25px rgba(0,0,0,.25);
+}
+
+.dba-kit-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 245px;
+    padding: 14px;
+    background: #FFFFFF;
+}
+
+.dba-kit-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.dba-kit-info {
+    padding: 15px;
+    background: #FFFFFF;
+    text-align: center;
+}
+
+.dba-kit-info h3 {
+    color: var(--dba-black);
+    font-size: 13px;
+    font-weight: 900;
+}
+
+/* NAVEGACIÓN INTERNA */
+
+.barakaldo-page .vallecas-subnav a:hover,
+.barakaldo-page .vallecas-subnav a.active {
+    color: var(--dba-yellow);
+}
+
+/* SECCIONES DEL CLUB */
+
+.barakaldo-page .vallecas-section-kicker {
+    color: var(--dba-yellow);
+}
+
+.barakaldo-page .vallecas-section-number {
+    color: var(--dba-yellow);
+}
+
+.barakaldo-page .vallecas-club-card {
+    border-color: rgba(245,196,0,.18);
+}
+
+.barakaldo-page .vallecas-club-card > span {
+    color: var(--dba-yellow);
+}
+
+.barakaldo-page .vallecas-placeholder > span {
+    color: var(--dba-yellow);
+}
+
+.barakaldo-page .vallecas-placeholder {
+    border-color: rgba(245,196,0,.2);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .dba-facts {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+    }
+
+    .dba-main-identity {
+        gap: 25px;
+    }
+
+    .dba-crest {
+        width: 170px;
+        height: 170px;
+    }
+}
+
+@media (max-width: 650px) {
+    .dba-hero {
+        padding: 22px;
+    }
+
+    .dba-main-identity {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 22px;
+        margin: 25px 0;
+    }
+
+    .dba-crest {
+        width: 155px;
+        height: 155px;
+    }
+
+    .dba-main-info h1 {
+        font-size: 34px;
+        letter-spacing: -1.5px;
+    }
+
+    .dba-facts {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .dba-fact {
+        padding: 13px;
+    }
+
+    .dba-fact strong {
+        font-size: 12px;
+    }
+
+    .dba-kits-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dba-kit-image {
+        height: 260px;
+    }
+}
