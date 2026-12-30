@@ -2119,3 +2119,37 @@ a.brand.brand-logo:hover {
         grid-template-columns: repeat(2, 1fr);
     }
 }
+/* CORRECCIÓN DEL ESCUDO CD CASTRELOS */
+
+.cas-main-identity {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.cas-main-identity img,
+.cas-crest {
+    width: 170px !important;
+    height: 170px !important;
+    max-width: 170px !important;
+    max-height: 170px !important;
+    flex: 0 0 170px;
+    object-fit: contain;
+    display: block;
+}
+
+.cas-main-info {
+    min-width: 0;
+    flex: 1;
+}
+
+@media (max-width: 600px) {
+    .cas-main-identity img,
+    .cas-crest {
+        width: 115px !important;
+        height: 115px !important;
+        max-width: 115px !important;
+        max-height: 115px !important;
+        flex-basis: 115px;
+    }
+}
