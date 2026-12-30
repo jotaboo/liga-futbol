@@ -2220,9 +2220,10 @@ a.brand.brand-logo:hover {
     object-fit: contain;
 }
 
+
 /* =========================================
    DEPORTIVO BARAKALDO
-   Identidad: Amarillo · Negro · Marrón
+   Identidad visual corporativa
 ========================================= */
 
 .barakaldo-page {
@@ -2231,231 +2232,292 @@ a.brand.brand-logo:hover {
     --dba-brown: #B77A45;
 }
 
-/* CABECERA PRINCIPAL */
+/* PANEL PRINCIPAL */
 
-.dba-hero {
-    position: relative;
-    overflow: hidden;
-    padding: 38px;
-    border: 1px solid rgba(245,196,0,.25);
+.barakaldo-page .dba-hero {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 34px;
     border-radius: 22px;
+    overflow: hidden;
+
     background:
-        radial-gradient(circle at 85% 15%, rgba(245,196,0,.17), transparent 30%),
-        linear-gradient(120deg, #29251B 0%, #17191E 58%, #35251C 100%);
-    box-shadow: 0 15px 40px rgba(0,0,0,.2);
+        radial-gradient(
+            ellipse at 78% 15%,
+            rgba(245, 196, 0, 0.32),
+            transparent 48%
+        ),
+        linear-gradient(
+            115deg,
+            #F5C400 0%,
+            #DDAF00 35%,
+            #66500A 70%,
+            #17191E 100%
+        );
+
+    color: #FFFFFF;
+    border: 1px solid rgba(255,255,255,0.10);
 }
 
-.dba-hero-top {
+/* PARTE SUPERIOR */
+
+.barakaldo-page .dba-hero-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 15px;
+    margin-bottom: 32px;
 }
 
-.dba-kicker {
-    padding: 8px 13px;
-    border-radius: 30px;
-    background: rgba(245,196,0,.12);
-    color: var(--dba-yellow);
+.barakaldo-page .dba-kicker {
     font-size: 11px;
-    font-weight: 900;
-    letter-spacing: 1px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.85);
 }
 
-.dba-badge {
-    display: grid;
-    place-items: center;
-    width: 48px;
-    height: 48px;
-    border: 1px solid rgba(245,196,0,.5);
-    border-radius: 12px;
-    background: var(--dba-yellow);
-    color: var(--dba-black);
-    font-size: 13px;
-    font-weight: 900;
+.barakaldo-page .dba-badge {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #17191E;
+    background: #F5C400;
+    padding: 9px 13px;
+    border-radius: 7px;
 }
 
 /* IDENTIDAD DEL CLUB */
 
-.dba-main-identity {
+.barakaldo-page .dba-main-identity {
     display: flex;
     align-items: center;
-    gap: 38px;
-    margin: 35px 0;
+    gap: 34px;
+    margin-bottom: 35px;
 }
 
-.dba-crest {
+.barakaldo-page .dba-crest {
+    width: 155px;
+    height: 155px;
+    flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 210px;
-    height: 210px;
-    flex-shrink: 0;
-    padding: 10px;
-    border-radius: 18px;
-    background: rgba(255,255,255,.06);
 }
 
-.dba-crest img {
+.barakaldo-page .dba-crest img {
     width: 100%;
     height: 100%;
     object-fit: contain;
 }
 
-.dba-main-info {
-    min-width: 0;
-}
-
-.dba-main-info h1 {
-    color: var(--dba-yellow);
-    font-size: clamp(32px, 5vw, 58px);
-    line-height: 1.05;
+.barakaldo-page .dba-main-info h1 {
+    margin: 0 0 9px;
+    font-size: clamp(27px, 4vw, 43px);
+    line-height: 1.1;
     font-weight: 900;
-    letter-spacing: -2.5px;
-}
-
-.dba-main-info h1 span {
+    letter-spacing: -1.5px;
     color: #FFFFFF;
 }
 
-.dba-main-info h2 {
-    margin-top: 12px;
-    color: rgba(255,255,255,.75);
+.barakaldo-page .dba-main-info h2 {
+    margin: 0 0 15px;
     font-size: 13px;
-    font-weight: 800;
+    font-weight: 600;
     letter-spacing: 1.5px;
+    color: rgba(255,255,255,0.78);
 }
 
-.dba-motto {
-    margin-top: 22px;
-    color: var(--dba-yellow);
-    font-size: 14px;
-    font-weight: 800;
-    letter-spacing: .5px;
+.barakaldo-page .dba-motto {
+    margin: 0 0 18px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    color: #FFFFFF;
 }
 
-.dba-colors {
+.barakaldo-page .dba-colors {
     display: flex;
+    align-items: center;
     gap: 9px;
-    margin-top: 20px;
 }
 
-.dba-color-dot {
-    width: 25px;
-    height: 25px;
-    border: 2px solid rgba(255,255,255,.4);
+.barakaldo-page .dba-color-dot {
+    display: block;
+    width: 17px;
+    height: 17px;
     border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.75);
 }
 
-.dba-color-dot.yellow {
+.barakaldo-page .dba-color-dot.yellow {
     background: #F5C400;
 }
 
-.dba-color-dot.black {
+.barakaldo-page .dba-color-dot.black {
     background: #17191E;
 }
 
-.dba-color-dot.brown {
+.barakaldo-page .dba-color-dot.brown {
     background: #B77A45;
 }
 
-/* INFORMACIÓN INSTITUCIONAL */
+/* CARACTERÍSTICAS INSTITUCIONALES */
 
-.dba-facts {
+.barakaldo-page .dba-facts {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0,1fr));
-    gap: 12px;
-    margin-top: 30px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid rgba(255,255,255,0.25);
+    border-bottom: 1px solid rgba(255,255,255,0.25);
+    margin-bottom: 30px;
 }
 
-.dba-fact {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    min-height: 85px;
-    padding: 17px;
-    border: 1px solid rgba(245,196,0,.17);
-    border-radius: 12px;
-    background: rgba(255,255,255,.045);
+.barakaldo-page .dba-fact {
+    min-width: 0;
+    padding: 19px 16px;
+    border: none;
+    border-right: 1px solid rgba(255,255,255,0.25);
+    background: transparent;
 }
 
-.dba-fact span {
-    color: var(--dba-yellow);
+.barakaldo-page .dba-fact:last-child {
+    border-right: none;
+}
+
+.barakaldo-page .dba-fact span {
+    display: block;
+    margin-bottom: 8px;
     font-size: 10px;
-    font-weight: 900;
-    letter-spacing: 1px;
+    font-weight: 600;
+    letter-spacing: 1.3px;
+    color: rgba(255,255,255,0.72);
 }
 
-.dba-fact strong {
-    margin-top: 9px;
-    color: #FFFFFF;
+.barakaldo-page .dba-fact strong {
+    display: block;
     font-size: 14px;
-    line-height: 1.4;
+    font-weight: 600;
+    color: #FFFFFF;
 }
 
 /* EQUIPACIONES */
 
-.dba-kits {
-    margin-top: 38px;
+.barakaldo-page .dba-kits {
+    margin-top: 25px;
 }
 
-.dba-kits-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+.barakaldo-page .dba-kits-heading {
     margin-bottom: 18px;
 }
 
-.dba-kits-heading h2 {
+.barakaldo-page .dba-kits-heading h2 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 700;
     color: #FFFFFF;
-    font-size: 20px;
-    font-weight: 900;
 }
 
-.dba-kits-grid {
+.barakaldo-page .dba-kits-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0,1fr));
-    gap: 16px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
 }
 
-.dba-kit {
-    overflow: hidden;
-    border: 1px solid rgba(245,196,0,.2);
-    border-radius: 14px;
-    background: #FFFFFF;
-    transition: transform .2s ease, box-shadow .2s ease;
+.barakaldo-page .dba-kit {
+    min-width: 0;
+    border: none;
+    background: transparent;
+    border-radius: 0;
+    overflow: visible;
 }
 
-.dba-kit:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 9px 25px rgba(0,0,0,.25);
-}
-
-.dba-kit-image {
+.barakaldo-page .dba-kit-image {
+    width: 100%;
+    height: 205px;
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 245px;
-    padding: 14px;
-    background: #FFFFFF;
+    background: rgba(255,255,255,0.94);
+    border-radius: 12px;
+    padding: 12px;
+    box-sizing: border-box;
 }
 
-.dba-kit-image img {
-    width: 100%;
-    height: 100%;
+.barakaldo-page .dba-kit-image img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
     object-fit: contain;
 }
 
-.dba-kit-info {
-    padding: 15px;
-    background: #FFFFFF;
+.barakaldo-page .dba-kit-info {
+    padding: 12px 0 0;
+    background: transparent;
+    border: none;
     text-align: center;
 }
 
-.dba-kit-info h3 {
-    color: var(--dba-black);
+.barakaldo-page .dba-kit-info h3 {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: none;
     font-size: 13px;
-    font-weight: 900;
+    font-weight: 500;
+    color: #FFFFFF;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 760px) {
+
+    .barakaldo-page .dba-hero {
+        padding: 23px;
+    }
+
+    .barakaldo-page .dba-main-identity {
+        gap: 20px;
+    }
+
+    .barakaldo-page .dba-crest {
+        width: 115px;
+        height: 115px;
+    }
+
+    .barakaldo-page .dba-facts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .barakaldo-page .dba-fact:nth-child(2) {
+        border-right: none;
+    }
+
+    .barakaldo-page .dba-fact:nth-child(-n+2) {
+        border-bottom: 1px solid rgba(255,255,255,0.25);
+    }
+
+    .barakaldo-page .dba-kits-grid {
+        gap: 13px;
+    }
+
+    .barakaldo-page .dba-kit-image {
+        height: 160px;
+    }
+}
+
+@media (max-width: 520px) {
+
+    .barakaldo-page .dba-main-identity {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .barakaldo-page .dba-kits-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .barakaldo-page .dba-kit-image {
+        height: 220px;
+    }
 }
 
 /* NAVEGACIÓN INTERNA */
