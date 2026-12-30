@@ -4,379 +4,408 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Calendario oficial de la Liga CaixaBank. Consulta jornadas, fechas y horarios.">
+    <meta name="description" content="Calendario oficial de la Liga CaixaBank. Consulta todos los partidos y horarios de cada jornada.">
     <title>Calendario | Liga CaixaBank</title>
 
-    <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
     <style>
-        /* =====================================
-           CALENDARIO · LIGA CAIXABANK
-        ===================================== */
-
-        .lc-calendar {
-            --cal-bg: #080e1b;
-            --cal-surface: #111c30;
-            --cal-primary: #16bfd0;
-            --cal-text: #f4f7fc;
-            --cal-muted: #91a1b8;
-            --cal-border: rgba(255,255,255,.09);
-
-            min-height: 100vh;
-            padding: 30px 5%;
-            background: var(--cal-bg);
-            color: var(--cal-text);
-            font-family: 'Inter', sans-serif;
+        :root {
+            --background: #080e1b;
+            --surface: #111c30;
+            --surface-light: #192840;
+            --primary: #16bfd0;
+            --text: #f4f7fc;
+            --muted: #91a1b8;
+            --border: rgba(255,255,255,0.08);
         }
 
-        .lc-calendar * {
+        * {
             box-sizing: border-box;
+            margin: 0;
+            padding: 0;
         }
 
-        .cal-container {
-            width: 100%;
-            max-width: 1100px;
-            margin: 0 auto;
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--background);
+            color: var(--text);
+            min-height: 100vh;
         }
 
-        /* CABECERA */
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
 
-        .cal-header {
+        .topbar {
+            min-height: 76px;
+            padding: 12px 5%;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 20px;
-            padding-bottom: 20px;
-            margin-bottom: 30px;
-            border-bottom: 1px solid var(--cal-border);
+            gap: 25px;
+            background: #0c1526;
+            border-bottom: 1px solid var(--border);
         }
 
-        .cal-brand img {
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            width: 190px;
+            min-width: 190px;
+            height: 48px;
+            overflow: hidden;
+        }
+
+        .brand-logo img {
             display: block;
-            width: 175px;
-            max-height: 52px;
+            width: 100%;
+            height: 48px;
             object-fit: contain;
             object-position: left center;
         }
 
-        .cal-header-link {
-            color: var(--cal-muted);
-            text-decoration: none;
+        .topbar-sponsor {
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-align: right;
+        }
+
+        .navigation {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            padding: 0 5%;
+            min-height: 48px;
+            background: #101b2d;
+            border-bottom: 1px solid var(--border);
+            overflow-x: auto;
+        }
+
+        .navigation a {
+            color: var(--muted);
             font-size: 12px;
             font-weight: 700;
-            transition: color .2s ease;
+            white-space: nowrap;
+            transition: color .2s;
         }
 
-        .cal-header-link:hover {
-            color: var(--cal-primary);
+        .navigation a:hover,
+        .navigation a.active {
+            color: var(--primary);
         }
 
-        /* TÍTULO */
-
-        .cal-heading {
-            margin-bottom: 24px;
+        .page-container {
+            width: min(1050px, 90%);
+            margin: 48px auto 70px;
         }
 
-        .cal-kicker {
-            display: block;
-            margin-bottom: 8px;
-            color: var(--cal-primary);
-            font-size: 10px;
+        .page-heading {
+            margin-bottom: 30px;
+        }
+
+        .eyebrow {
+            color: var(--primary);
+            font-size: 11px;
             font-weight: 800;
             letter-spacing: 2px;
-            text-transform: uppercase;
+            margin-bottom: 10px;
         }
 
-        .cal-heading h1 {
-            margin: 0;
-            font-size: clamp(30px, 5vw, 45px);
+        .page-heading h1 {
+            font-size: clamp(30px, 5vw, 43px);
             font-weight: 900;
             letter-spacing: -1.8px;
+            margin-bottom: 9px;
         }
 
-        .cal-heading p {
-            margin: 8px 0 0;
-            color: var(--cal-muted);
+        .page-heading p {
+            color: var(--muted);
             font-size: 13px;
+            line-height: 1.6;
         }
 
-        /* SELECTOR DE JORNADA */
-
-        .cal-round-selector {
-            display: grid;
-            grid-template-columns: 48px 1fr 48px;
+        .round-navigation {
+            display: flex;
             align-items: center;
+            justify-content: space-between;
             gap: 15px;
-            padding: 16px 20px;
+            padding: 20px 22px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
             margin-bottom: 20px;
-            border: 1px solid var(--cal-border);
-            border-radius: 13px;
-            background: linear-gradient(120deg, #14243b, #101a2b);
         }
 
-        .cal-arrow {
+        .round-info {
+            text-align: center;
+            flex: 1;
+        }
+
+        .round-info h2 {
+            font-size: 21px;
+            font-weight: 900;
+            margin-bottom: 5px;
+        }
+
+        .round-info p {
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .round-arrow {
             width: 43px;
             height: 43px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--surface-light);
+            color: white;
+            font-size: 22px;
+            cursor: pointer;
+            transition: .2s;
             display: flex;
             align-items: center;
             justify-content: center;
-            border: 1px solid rgba(255,255,255,.13);
-            border-radius: 10px;
-            background: rgba(255,255,255,.05);
-            color: white;
-            font-size: 25px;
-            cursor: pointer;
-            transition: .2s ease;
         }
 
-        .cal-arrow:hover:not(:disabled) {
-            border-color: var(--cal-primary);
-            background: rgba(22,191,208,.13);
-            color: var(--cal-primary);
+        .round-arrow:hover:not(:disabled) {
+            background: var(--primary);
+            color: #07111c;
         }
 
-        .cal-arrow:disabled {
+        .round-arrow:disabled {
             opacity: .25;
             cursor: not-allowed;
         }
 
-        .cal-round-info {
-            text-align: center;
-        }
-
-        .cal-round-info span {
-            display: block;
-            margin-bottom: 4px;
-            color: var(--cal-primary);
-            font-size: 9px;
-            font-weight: 800;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-        }
-
-        .cal-round-info h2 {
-            margin: 0;
-            font-size: clamp(22px, 4vw, 29px);
-            font-weight: 900;
-        }
-
-        .cal-round-info p {
-            margin: 5px 0 0;
-            color: var(--cal-muted);
-            font-size: 11px;
-        }
-
-        /* RESUMEN */
-
-        .cal-summary {
+        .round-indicators {
             display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 15px;
-            margin-bottom: 10px;
+            justify-content: center;
+            gap: 7px;
+            margin: 0 0 24px;
         }
 
-        .cal-summary h3 {
-            margin: 0;
+        .round-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 10px;
+            background: #34445c;
+            transition: .2s;
+        }
+
+        .round-dot.active {
+            width: 23px;
+            background: var(--primary);
+        }
+
+        .matches {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .match-card {
+            min-height: 112px;
+            display: grid;
+            grid-template-columns: 105px 1fr;
+            align-items: center;
+            gap: 12px;
+            padding: 15px 20px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            transition: border-color .2s, transform .2s;
+        }
+
+        .match-card:hover {
+            border-color: rgba(22,191,208,.45);
+            transform: translateY(-2px);
+        }
+
+        .match-date {
+            border-right: 1px solid var(--border);
+            padding-right: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .match-day {
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .match-time {
+            color: var(--primary);
             font-size: 14px;
             font-weight: 800;
         }
 
-        .cal-summary span {
-            color: var(--cal-muted);
-            font-size: 11px;
-        }
-
-        /* PARTIDOS */
-
-        .cal-matches {
-            display: flex;
-            flex-direction: column;
-            gap: 7px;
-        }
-
-        .cal-match {
+        .match-teams {
             display: grid;
-            grid-template-columns: 125px minmax(0, 1fr);
+            grid-template-columns: 1fr 48px 1fr;
             align-items: center;
-            gap: 15px;
-            min-height: 112px;
-            padding: 10px 20px;
-            border: 1px solid var(--cal-border);
-            border-radius: 11px;
-            background: var(--cal-surface);
-            transition: border-color .2s ease, transform .2s ease;
+            gap: 8px;
         }
 
-        .cal-match:hover {
-            border-color: rgba(22,191,208,.4);
-            transform: translateY(-1px);
+        .team {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            min-width: 0;
         }
 
-        /* FECHA Y HORA */
+        .team.away {
+            justify-content: flex-end;
+            text-align: right;
+        }
 
-        .cal-match-date {
+        .team img {
+            width: 65px;
+            height: 65px;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+
+        .team-info {
             display: flex;
             flex-direction: column;
-            gap: 7px;
-            padding-left: 5px;
-        }
-
-        .cal-match-date strong {
-            color: var(--cal-muted);
-            font-size: 11px;
-            font-weight: 700;
-        }
-
-        .cal-match-date span {
-            color: var(--cal-primary);
-            font-size: 15px;
-            font-weight: 900;
-        }
-
-        /* EQUIPOS */
-
-        .cal-match-teams {
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) 35px minmax(0, 1fr);
-            align-items: center;
-            gap: 10px;
-        }
-
-        .cal-team {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
             gap: 5px;
             min-width: 0;
         }
 
-        .cal-team.away {
-            flex-direction: column;
-            text-align: center;
+        .team-name {
+            font-size: 13px;
+            font-weight: 800;
+            line-height: 1.3;
         }
 
-        .cal-team img {
-            width: 65px;
-            height: 65px;
-            flex-shrink: 0;
-            object-fit: contain;
-        }
-
-        .cal-team span {
-            color: var(--cal-text);
-            font-size: 14px;
-            font-weight: 900;
+        .team-code {
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 800;
             letter-spacing: 1px;
         }
 
-        .cal-vs {
-            color: var(--cal-muted);
+        .versus {
+            color: #65758c;
             font-size: 11px;
             font-weight: 900;
             text-align: center;
         }
 
-        /* ESTADO */
-
-        .cal-match-status {
-            display: none;
-        }
-
-        /* PIE */
-
-        .cal-footer {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 15px;
-            padding-top: 20px;
-            margin-top: 25px;
-            border-top: 1px solid var(--cal-border);
-            color: var(--cal-muted);
+        .footer {
+            padding: 25px 5%;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
             font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
         }
 
-        .cal-footer strong {
-            color: var(--cal-text);
-        }
-
-        /* RESPONSIVE */
-
-        @media (max-width: 700px) {
-            .lc-calendar {
-                padding: 22px 4%;
+        @media (max-width: 650px) {
+            .topbar {
+                min-height: 65px;
+                padding: 10px 5%;
             }
 
-            .cal-header {
-                margin-bottom: 25px;
-            }
-
-            .cal-brand img {
+            .brand-logo {
                 width: 145px;
+                min-width: 145px;
             }
 
-            .cal-round-selector {
-                grid-template-columns: 42px 1fr 42px;
-                gap: 7px;
-                padding: 13px 9px;
+            .topbar-sponsor {
+                font-size: 9px;
             }
 
-            .cal-arrow {
-                width: 39px;
-                height: 39px;
+            .navigation {
+                gap: 20px;
             }
 
-            .cal-match {
-                grid-template-columns: 1fr;
+            .page-container {
+                width: 94%;
+                margin-top: 32px;
+            }
+
+            .match-card {
+                grid-template-columns: 67px 1fr;
                 gap: 9px;
-                min-height: 0;
-                padding: 11px 12px;
+                padding: 12px 9px;
+                min-height: 94px;
             }
 
-            .cal-match-date {
-                flex-direction: row;
-                align-items: center;
-                justify-content: space-between;
-                padding: 0 4px;
+            .match-date {
+                padding-right: 7px;
             }
 
-            .cal-match-teams {
-                grid-template-columns: minmax(0, 1fr) 25px minmax(0, 1fr);
-                gap: 5px;
+            .match-day {
+                font-size: 10px;
             }
 
-            .cal-team img {
-                width: 58px;
-                height: 58px;
-            }
-
-            .cal-team span {
-                font-size: 13px;
-            }
-
-            .cal-match-status {
-                display: none;
-            }
-        }
-
-        @media (max-width: 390px) {
-            .cal-team img {
-                width: 49px;
-                height: 49px;
-            }
-
-            .cal-team span {
+            .match-time {
                 font-size: 12px;
             }
 
-            .cal-footer {
+            .match-teams {
+                grid-template-columns: 1fr 22px 1fr;
+                gap: 3px;
+            }
+
+            .team {
                 flex-direction: column;
-                align-items: flex-start;
+                gap: 5px;
+                text-align: center;
+            }
+
+            .team.away {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .team img {
+                width: 53px;
+                height: 53px;
+            }
+
+            .team-name {
+                font-size: 10px;
+                overflow-wrap: anywhere;
+            }
+
+            .team-code {
+                font-size: 9px;
+            }
+
+            .versus {
+                font-size: 9px;
+            }
+
+            .round-navigation {
+                padding: 15px 12px;
+            }
+
+            .round-info h2 {
+                font-size: 18px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .team img {
+                width: 45px;
+                height: 45px;
+            }
+
+            .match-card {
+                grid-template-columns: 59px 1fr;
+                padding: 10px 6px;
             }
         }
     </style>
@@ -384,227 +413,320 @@
 
 <body>
 
-<div class="lc-calendar">
-    <div class="cal-container">
+    <header class="topbar">
+        <a href="index.html" class="brand-logo">
+            <img src="img/liga-caixabank.png" alt="Liga CaixaBank">
+        </a>
 
-        <!-- CABECERA -->
-        <header class="cal-header">
-            <a href="index.html" class="cal-brand">
-                <img src="img/liga-caixabank.png" alt="Liga CaixaBank">
-            </a>
+        <div class="topbar-sponsor">
+            PATROCINADOR PRINCIPAL<br>
+            CAIXABANK
+        </div>
+    </header>
 
-            <a href="index.html" class="cal-header-link">
-                ← Volver a la competición
-            </a>
-        </header>
+    <nav class="navigation">
+        <a href="index.html">Inicio</a>
+        <a href="calendario.html" class="active">Calendario</a>
+        <a href="index.html#clasificacion">Clasificación</a>
+        <a href="index.html#estadisticas">Estadísticas</a>
+        <a href="index.html#equipos">Equipos</a>
+    </nav>
 
-        <main>
+    <main class="page-container">
 
-            <!-- TÍTULO -->
-            <section class="cal-heading">
-                <span class="cal-kicker">Competición oficial · 18 clubes</span>
-                <h1>Calendario</h1>
-                <p>Todos los encuentros de la temporada 2026/27.</p>
-            </section>
+        <div class="page-heading">
+            <div class="eyebrow">COMPETICIÓN OFICIAL · TEMPORADA 2026/27</div>
+            <h1>Calendario</h1>
+            <p>Consulta todos los encuentros, fechas y horarios de la Liga CaixaBank.</p>
+        </div>
 
-            <!-- SELECTOR DE JORNADA -->
-            <section class="cal-round-selector">
-                <button class="cal-arrow" id="prevRound" aria-label="Jornada anterior">
-                    ‹
-                </button>
+        <section class="round-navigation">
+            <button class="round-arrow" id="prevRound" aria-label="Jornada anterior">‹</button>
 
-                <div class="cal-round-info">
-                    <span>Liga CaixaBank · 2026/27</span>
-                    <h2 id="roundTitle">Jornada 1</h2>
-                    <p id="roundDates">21–23 de agosto de 2026</p>
-                </div>
-
-                <button class="cal-arrow" id="nextRound" aria-label="Jornada siguiente">
-                    ›
-                </button>
-            </section>
-
-            <!-- PARTIDOS -->
-            <div class="cal-summary">
-                <h3>Partidos de la jornada</h3>
-                <span id="matchCount">9 encuentros</span>
+            <div class="round-info">
+                <h2 id="roundTitle">Jornada 1</h2>
+                <p id="roundDate">21–23 agosto 2026</p>
             </div>
 
-            <section class="cal-matches" id="matchesContainer">
-            </section>
+            <button class="round-arrow" id="nextRound" aria-label="Jornada siguiente">›</button>
+        </section>
 
-        </main>
+        <div class="round-indicators" id="roundIndicators"></div>
 
-        <!-- PIE -->
-        <footer class="cal-footer">
-            <span><strong>LIGA CAIXABANK</strong> · Temporada 2026/27</span>
-            <span>18 clubes · 34 jornadas</span>
-        </footer>
+        <section class="matches" id="matchesContainer"></section>
 
-    </div>
-</div>
+    </main>
 
-<script>
-    /* =====================================
-       ACRÓNIMOS OFICIALES DE LOS CLUBES
-    ===================================== */
+    <footer class="footer">
+        LIGA CAIXABANK · COMPETICIÓN OFICIAL · 18 CLUBES
+    </footer>
 
-    const acronimos = {
-        "Vallecas CF": "VLL",
-        "AE Barcelona": "AEB",
-        "CD Castrelos": "CAS",
-        "CE Tarragona": "TAR",
-        "Deportivo Barakaldo": "DBA",
-        "EK Euskaria": "EKE",
-        "FC Málaga": "MAL",
-        "UD Gijón": "GIJ",
-        "Sporting Lucentino": "SLU",
-        "Metropolitano SC": "MSC",
-        "Rayo Canario": "RAY",
-        "RCF Madrid": "RCF",
-        "RC Lugo": "LUG",
-        "Real Sevilla": "SEV",
-        "SD Pucela": "PUC",
-        "Atlètic Valencià": "ATV",
-        "Triana Balompié": "TRI",
-        "RCD Zaragoza": "ZAR"
-    };
+    <script>
+        const acronimos = {
+            "Vallecas CF": "VLL",
+            "AE Barcelona": "AEB",
+            "CD Castrelos": "CAS",
+            "CE Tarragona": "TAR",
+            "Deportivo Barakaldo": "DBA",
+            "EK Euskaria": "EKE",
+            "FC Málaga": "MAL",
+            "UD Gijón": "GIJ",
+            "Sporting Lucentino": "SLU",
+            "Metropolitano SC": "MSC",
+            "Rayo Canario": "RAY",
+            "RCF Madrid": "RCF",
+            "RC Lugo": "LUG",
+            "Real Sevilla": "SEV",
+            "SD Pucela": "PUC",
+            "Atlètic Valencià": "ATV",
+            "Triana Balompié": "TRI",
+            "RCD Zaragoza": "ZAR"
+        };
 
-    /* =====================================
-       CALENDARIO OFICIAL
-    ===================================== */
+        const jornadas = [
+            {
+                numero: 1,
+                fecha: "21–23 agosto 2026",
+                partidos: [
+                    ["Viernes 21 agosto", "21:00", "Sporting Lucentino", "Real Sevilla"],
+                    ["Sábado 22 agosto", "12:15", "SD Pucela", "Deportivo Barakaldo"],
+                    ["Sábado 22 agosto", "16:15", "Atlètic Valencià", "Vallecas CF"],
+                    ["Sábado 22 agosto", "18:30", "CD Castrelos", "RCF Madrid"],
+                    ["Sábado 22 agosto", "21:00", "RCD Zaragoza", "CE Tarragona"],
+                    ["Domingo 23 agosto", "12:15", "EK Euskaria", "RC Lugo"],
+                    ["Domingo 23 agosto", "16:15", "UD Gijón", "AE Barcelona"],
+                    ["Domingo 23 agosto", "18:30", "Metropolitano SC", "FC Málaga"],
+                    ["Domingo 23 agosto", "21:00", "Triana Balompié", "Rayo Canario"]
+                ]
+            },
+            {
+                numero: 2,
+                fecha: "28–30 agosto 2026",
+                partidos: [
+                    ["Viernes 28 agosto", "21:00", "RCF Madrid", "EK Euskaria"],
+                    ["Sábado 29 agosto", "12:15", "Rayo Canario", "RCD Zaragoza"],
+                    ["Sábado 29 agosto", "16:15", "Metropolitano SC", "CD Castrelos"],
+                    ["Sábado 29 agosto", "18:30", "RC Lugo", "SD Pucela"],
+                    ["Sábado 29 agosto", "21:00", "Real Sevilla", "AE Barcelona"],
+                    ["Domingo 30 agosto", "12:15", "Vallecas CF", "Sporting Lucentino"],
+                    ["Domingo 30 agosto", "16:15", "Deportivo Barakaldo", "UD Gijón"],
+                    ["Domingo 30 agosto", "18:30", "CE Tarragona", "Atlètic Valencià"],
+                    ["Domingo 30 agosto", "21:00", "FC Málaga", "Triana Balompié"]
+                ]
+            },
+            {
+                numero: 3,
+                fecha: "11–13 septiembre 2026",
+                partidos: [
+                    ["Viernes 11 septiembre", "21:00", "RCD Zaragoza", "FC Málaga"],
+                    ["Sábado 12 septiembre", "12:15", "Triana Balompié", "CD Castrelos"],
+                    ["Sábado 12 septiembre", "16:15", "UD Gijón", "RC Lugo"],
+                    ["Sábado 12 septiembre", "18:30", "Vallecas CF", "Real Sevilla"],
+                    ["Sábado 12 septiembre", "21:00", "Sporting Lucentino", "CE Tarragona"],
+                    ["Domingo 13 septiembre", "12:15", "AE Barcelona", "Deportivo Barakaldo"],
+                    ["Domingo 13 septiembre", "16:15", "Atlètic Valencià", "Rayo Canario"],
+                    ["Domingo 13 septiembre", "18:30", "SD Pucela", "RCF Madrid"],
+                    ["Domingo 13 septiembre", "21:00", "EK Euskaria", "Metropolitano SC"]
+                ]
+            },
+            {
+                numero: 4,
+                fecha: "18–20 septiembre 2026",
+                partidos: [
+                    ["Viernes 18 septiembre", "21:00", "Real Sevilla", "Deportivo Barakaldo"],
+                    ["Sábado 19 septiembre", "12:15", "CE Tarragona", "Vallecas CF"],
+                    ["Sábado 19 septiembre", "16:15", "RC Lugo", "AE Barcelona"],
+                    ["Sábado 19 septiembre", "18:30", "Rayo Canario", "Sporting Lucentino"],
+                    ["Sábado 19 septiembre", "21:00", "RCF Madrid", "UD Gijón"],
+                    ["Domingo 20 septiembre", "12:15", "FC Málaga", "Atlètic Valencià"],
+                    ["Domingo 20 septiembre", "16:15", "Metropolitano SC", "SD Pucela"],
+                    ["Domingo 20 septiembre", "18:30", "CD Castrelos", "RCD Zaragoza"],
+                    ["Domingo 20 septiembre", "21:00", "Triana Balompié", "EK Euskaria"]
+                ]
+            },
+            {
+                numero: 5,
+                fecha: "25–27 septiembre 2026",
+                partidos: [
+                    ["Viernes 25 septiembre", "21:00", "AE Barcelona", "RCF Madrid"],
+                    ["Sábado 26 septiembre", "12:15", "RCD Zaragoza", "EK Euskaria"],
+                    ["Sábado 26 septiembre", "16:15", "CE Tarragona", "Real Sevilla"],
+                    ["Sábado 26 septiembre", "18:30", "Deportivo Barakaldo", "RC Lugo"],
+                    ["Sábado 26 septiembre", "21:00", "Vallecas CF", "Rayo Canario"],
+                    ["Domingo 27 septiembre", "12:15", "Sporting Lucentino", "FC Málaga"],
+                    ["Domingo 27 septiembre", "16:15", "UD Gijón", "Metropolitano SC"],
+                    ["Domingo 27 septiembre", "18:30", "Atlètic Valencià", "CD Castrelos"],
+                    ["Domingo 27 septiembre", "21:00", "SD Pucela", "Triana Balompié"]
+                ]
+            },
+            {
+                numero: 6,
+                fecha: "2–4 octubre 2026",
+                partidos: [
+                    ["Viernes 2 octubre", "21:00", "Rayo Canario", "CE Tarragona"],
+                    ["Sábado 3 octubre", "12:15", "Real Sevilla", "RC Lugo"],
+                    ["Sábado 3 octubre", "16:15", "RCF Madrid", "Deportivo Barakaldo"],
+                    ["Sábado 3 octubre", "18:30", "FC Málaga", "Vallecas CF"],
+                    ["Sábado 3 octubre", "21:00", "Metropolitano SC", "AE Barcelona"],
+                    ["Domingo 4 octubre", "12:15", "CD Castrelos", "Sporting Lucentino"],
+                    ["Domingo 4 octubre", "16:15", "Triana Balompié", "UD Gijón"],
+                    ["Domingo 4 octubre", "18:30", "EK Euskaria", "Atlètic Valencià"],
+                    ["Domingo 4 octubre", "21:00", "RCD Zaragoza", "SD Pucela"]
+                ]
+            }
+        ];
 
-    const jornadas = [
-        {
-            numero: 1,
-            fechas: "21–23 de agosto de 2026",
-            partidos: [
-                ["Viernes 21 ago.", "21:00", "Sporting Lucentino", "sportinglucentino.png", "Real Sevilla", "realsevilla.png"],
-                ["Sábado 22 ago.", "14:00", "SD Pucela", "sdpucela.png", "Deportivo Barakaldo", "deportivobarakaldo.png"],
-                ["Sábado 22 ago.", "16:15", "Atlètic Valencià", "atleticvalencia.png", "Vallecas CF", "vallecascf.png"],
-                ["Sábado 22 ago.", "18:30", "CD Castrelos", "cdcastrelos.png", "RCF Madrid", "rcfmadrid.png"],
-                ["Sábado 22 ago.", "21:00", "RCD Zaragoza", "rcdzaragoza.png", "CE Tarragona", "cetarragona.png"],
-                ["Domingo 23 ago.", "14:00", "EK Euskaria", "ekeuskaria.png", "RC Lugo", "rclugo.png"],
-                ["Domingo 23 ago.", "16:15", "UD Gijón", "udgijon.png", "AE Barcelona", "aebarcelona.png"],
-                ["Domingo 23 ago.", "18:30", "Metropolitano SC", "metropolitanosc.png", "FC Málaga", "fcmalaga.png"],
-                ["Domingo 23 ago.", "21:00", "Triana Balompié", "trianabalompie.png", "Rayo Canario", "rayocanario.png"]
-            ]
-        },
-        {
-            numero: 2,
-            fechas: "28–30 de agosto de 2026",
-            partidos: [
-                ["Viernes 28 ago.", "21:00", "RCF Madrid", "rcfmadrid.png", "EK Euskaria", "ekeuskaria.png"],
-                ["Sábado 29 ago.", "14:00", "Rayo Canario", "rayocanario.png", "RCD Zaragoza", "rcdzaragoza.png"],
-                ["Sábado 29 ago.", "16:15", "Metropolitano SC", "metropolitanosc.png", "CD Castrelos", "cdcastrelos.png"],
-                ["Sábado 29 ago.", "18:30", "RC Lugo", "rclugo.png", "SD Pucela", "sdpucela.png"],
-                ["Sábado 29 ago.", "21:00", "Real Sevilla", "realsevilla.png", "AE Barcelona", "aebarcelona.png"],
-                ["Domingo 30 ago.", "14:00", "Vallecas CF", "vallecascf.png", "Sporting Lucentino", "sportinglucentino.png"],
-                ["Domingo 30 ago.", "16:15", "Deportivo Barakaldo", "deportivobarakaldo.png", "UD Gijón", "udgijon.png"],
-                ["Domingo 30 ago.", "18:30", "CE Tarragona", "cetarragona.png", "Atlètic Valencià", "atleticvalencia.png"],
-                ["Domingo 30 ago.", "21:00", "FC Málaga", "fcmalaga.png", "Triana Balompié", "trianabalompie.png"]
-            ]
-        },
-        {
-            numero: 3,
-            fechas: "11–13 de septiembre de 2026",
-            partidos: [
-                ["Viernes 11 sep.", "21:00", "RCD Zaragoza", "rcdzaragoza.png", "FC Málaga", "fcmalaga.png"],
-                ["Sábado 12 sep.", "14:00", "Triana Balompié", "trianabalompie.png", "CD Castrelos", "cdcastrelos.png"],
-                ["Sábado 12 sep.", "16:15", "UD Gijón", "udgijon.png", "RC Lugo", "rclugo.png"],
-                ["Sábado 12 sep.", "18:30", "Vallecas CF", "vallecascf.png", "Real Sevilla", "realsevilla.png"],
-                ["Sábado 12 sep.", "21:00", "Sporting Lucentino", "sportinglucentino.png", "CE Tarragona", "cetarragona.png"],
-                ["Domingo 13 sep.", "14:00", "AE Barcelona", "aebarcelona.png", "Deportivo Barakaldo", "deportivobarakaldo.png"],
-                ["Domingo 13 sep.", "16:15", "Atlètic Valencià", "atleticvalencia.png", "Rayo Canario", "rayocanario.png"],
-                ["Domingo 13 sep.", "18:30", "SD Pucela", "sdpucela.png", "RCF Madrid", "rcfmadrid.png"],
-                ["Domingo 13 sep.", "21:00", "EK Euskaria", "ekeuskaria.png", "Metropolitano SC", "metropolitanosc.png"]
-            ]
+        let jornadaActual = 0;
+
+        function nombreArchivo(nombre) {
+            const archivos = {
+                "Vallecas CF": "vallecascf.png",
+                "AE Barcelona": "aebarcelona.png",
+                "CD Castrelos": "cdcastrelos.png",
+                "CE Tarragona": "cetarragona.png",
+                "Deportivo Barakaldo": "deportivobarakaldo.png",
+                "EK Euskaria": "ekeuskaria.png",
+                "FC Málaga": "fcmalaga.png",
+                "UD Gijón": "udgijon.png",
+                "Sporting Lucentino": "sportinglucentino.png",
+                "Metropolitano SC": "metropolitanosc.png",
+                "Rayo Canario": "rayocanario.png",
+                "RCF Madrid": "rcfmadrid.png",
+                "RC Lugo": "rclugo.png",
+                "Real Sevilla": "realsevilla.png",
+                "SD Pucela": "sdpucela.png",
+                "Atlètic Valencià": "atleticvalencia.png",
+                "Triana Balompié": "trianabalompie.png",
+                "RCD Zaragoza": "rcdzaragoza.png"
+            };
+
+            return archivos[nombre];
         }
-    ];
 
-    let jornadaActual = 0;
+        function crearEquipo(nombre, visitante = false) {
+            const equipo = document.createElement("div");
+            equipo.className = visitante ? "team away" : "team";
 
-    const roundTitle = document.getElementById("roundTitle");
-    const roundDates = document.getElementById("roundDates");
-    const matchesContainer = document.getElementById("matchesContainer");
-    const matchCount = document.getElementById("matchCount");
-    const prevButton = document.getElementById("prevRound");
-    const nextButton = document.getElementById("nextRound");
+            const escudo = document.createElement("img");
+            escudo.src = "img/" + nombreArchivo(nombre);
+            escudo.alt = "Escudo " + nombre;
+            escudo.loading = "lazy";
 
-    /* =====================================
-       CREAR TARJETA DE PARTIDO
-    ===================================== */
+            const informacion = document.createElement("div");
+            informacion.className = "team-info";
 
-    function crearPartido(partido) {
-        const [fecha, hora, local, escudoLocal, visitante, escudoVisitante] = partido;
+            const nombreEquipo = document.createElement("span");
+            nombreEquipo.className = "team-name";
+            nombreEquipo.textContent = nombre;
 
-        return `
-            <article class="cal-match">
+            const codigo = document.createElement("span");
+            codigo.className = "team-code";
+            codigo.textContent = acronimos[nombre] || nombre;
 
-                <div class="cal-match-date">
-                    <strong>${fecha}</strong>
-                    <span>${hora} h</span>
-                </div>
+            informacion.appendChild(nombreEquipo);
+            informacion.appendChild(codigo);
 
-                <div class="cal-match-teams">
+            if (visitante) {
+                equipo.appendChild(informacion);
+                equipo.appendChild(escudo);
+            } else {
+                equipo.appendChild(escudo);
+                equipo.appendChild(informacion);
+            }
 
-                    <div class="cal-team home">
-                        <img src="img/${escudoLocal}" alt="Escudo ${local}">
-                        <span>${acronimos[local] || local}</span>
-                    </div>
-
-                    <div class="cal-vs">VS</div>
-
-                    <div class="cal-team away">
-                        <img src="img/${escudoVisitante}" alt="Escudo ${visitante}">
-                        <span>${acronimos[visitante] || visitante}</span>
-                    </div>
-
-                </div>
-
-            </article>
-        `;
-    }
-
-    /* =====================================
-       MOSTRAR JORNADA
-    ===================================== */
-
-    function mostrarJornada() {
-        const jornada = jornadas[jornadaActual];
-
-        roundTitle.textContent = `Jornada ${jornada.numero}`;
-        roundDates.textContent = jornada.fechas;
-        matchCount.textContent = `${jornada.partidos.length} encuentros`;
-
-        matchesContainer.innerHTML = jornada.partidos
-            .map(crearPartido)
-            .join("");
-
-        prevButton.disabled = jornadaActual === 0;
-        nextButton.disabled = jornadaActual === jornadas.length - 1;
-    }
-
-    /* =====================================
-       NAVEGACIÓN
-    ===================================== */
-
-    prevButton.addEventListener("click", () => {
-        if (jornadaActual > 0) {
-            jornadaActual--;
-            mostrarJornada();
+            return equipo;
         }
-    });
 
-    nextButton.addEventListener("click", () => {
-        if (jornadaActual < jornadas.length - 1) {
-            jornadaActual++;
-            mostrarJornada();
+        function mostrarJornada() {
+            const jornada = jornadas[jornadaActual];
+
+            document.getElementById("roundTitle").textContent =
+                "Jornada " + jornada.numero;
+
+            document.getElementById("roundDate").textContent =
+                jornada.fecha;
+
+            const contenedor = document.getElementById("matchesContainer");
+            contenedor.innerHTML = "";
+
+            jornada.partidos.forEach(partido => {
+                const [fecha, hora, local, visitante] = partido;
+
+                const tarjeta = document.createElement("article");
+                tarjeta.className = "match-card";
+
+                const fechaDiv = document.createElement("div");
+                fechaDiv.className = "match-date";
+
+                const dia = document.createElement("span");
+                dia.className = "match-day";
+                dia.textContent = fecha;
+
+                const horaDiv = document.createElement("span");
+                horaDiv.className = "match-time";
+                horaDiv.textContent = hora;
+
+                fechaDiv.appendChild(dia);
+                fechaDiv.appendChild(horaDiv);
+
+                const equipos = document.createElement("div");
+                equipos.className = "match-teams";
+
+                const vs = document.createElement("span");
+                vs.className = "versus";
+                vs.textContent = "VS";
+
+                equipos.appendChild(crearEquipo(local));
+                equipos.appendChild(vs);
+                equipos.appendChild(crearEquipo(visitante, true));
+
+                tarjeta.appendChild(fechaDiv);
+                tarjeta.appendChild(equipos);
+
+                contenedor.appendChild(tarjeta);
+            });
+
+            document.getElementById("prevRound").disabled =
+                jornadaActual === 0;
+
+            document.getElementById("nextRound").disabled =
+                jornadaActual === jornadas.length - 1;
+
+            mostrarIndicadores();
         }
-    });
 
-    mostrarJornada();
-</script>
+        function mostrarIndicadores() {
+            const contenedor = document.getElementById("roundIndicators");
+            contenedor.innerHTML = "";
+
+            jornadas.forEach((jornada, indice) => {
+                const punto = document.createElement("span");
+                punto.className = "round-dot";
+
+                if (indice === jornadaActual) {
+                    punto.classList.add("active");
+                }
+
+                contenedor.appendChild(punto);
+            });
+        }
+
+        document.getElementById("prevRound").addEventListener("click", () => {
+            if (jornadaActual > 0) {
+                jornadaActual--;
+                mostrarJornada();
+            }
+        });
+
+        document.getElementById("nextRound").addEventListener("click", () => {
+            if (jornadaActual < jornadas.length - 1) {
+                jornadaActual++;
+                mostrarJornada();
+            }
+        });
+
+        mostrarJornada();
+    </script>
 
 </body>
 </html>
