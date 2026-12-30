@@ -2221,10 +2221,9 @@ a.brand.brand-logo:hover {
 }
 
 
-/* =========================================
-   DEPORTIVO BARAKALDO
-   Identidad visual corporativa
-========================================= */
+/* =====================================================
+   DEPORTIVO BARAKALDO — IDENTIDAD VISUAL
+   ===================================================== */
 
 .barakaldo-page {
     --dba-yellow: #F5C400;
@@ -2235,72 +2234,72 @@ a.brand.brand-logo:hover {
 /* PANEL PRINCIPAL */
 
 .barakaldo-page .dba-hero {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 34px;
-    border-radius: 22px;
+    position: relative;
     overflow: hidden;
-
-    background:
-        radial-gradient(
-            ellipse at 78% 15%,
-            rgba(245, 196, 0, 0.32),
-            transparent 48%
-        ),
-        linear-gradient(
-            115deg,
-            #F5C400 0%,
-            #DDAF00 35%,
-            #66500A 70%,
-            #17191E 100%
-        );
-
+    padding: 32px;
+    margin-bottom: 28px;
     color: #FFFFFF;
-    border: 1px solid rgba(255,255,255,0.10);
+    border: 1px solid rgba(183,122,69,0.38);
+    border-radius: 20px;
+    background:
+        radial-gradient(circle at 88% 5%, rgba(245,196,0,0.16), transparent 25%),
+        linear-gradient(110deg,
+            #17191E 0%,
+            #29271D 36%,
+            #66500A 70%,
+            #F5C400 100%);
+    box-shadow: 0 18px 45px rgba(0,0,0,0.22);
 }
 
-/* PARTE SUPERIOR */
+/* CABECERA SUPERIOR */
 
 .barakaldo-page .dba-hero-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 32px;
+    gap: 16px;
+    margin-bottom: 30px;
 }
 
 .barakaldo-page .dba-kicker {
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 2px;
     color: rgba(255,255,255,0.85);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
 }
 
 .barakaldo-page .dba-badge {
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 1px;
-    color: #17191E;
-    background: #F5C400;
-    padding: 9px 13px;
-    border-radius: 7px;
+    padding: 12px 21px;
+    border: 1px solid rgba(245,196,0,0.65);
+    border-radius: 30px;
+    background: rgba(23,25,30,0.55);
+    color: #F5C400;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 2px;
 }
 
-/* IDENTIDAD DEL CLUB */
+/* IDENTIDAD PRINCIPAL */
 
 .barakaldo-page .dba-main-identity {
     display: flex;
     align-items: center;
-    gap: 34px;
-    margin-bottom: 35px;
+    gap: 30px;
+    margin-bottom: 32px;
 }
 
 .barakaldo-page .dba-crest {
-    width: 155px;
-    height: 155px;
+    width: 205px;
+    height: 205px;
     flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
+    padding: 10px;
+    border: 1px solid rgba(245,196,0,0.45);
+    border-radius: 18px;
+    background: rgba(23,25,30,0.48);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.22);
 }
 
 .barakaldo-page .dba-crest img {
@@ -2309,30 +2308,36 @@ a.brand.brand-logo:hover {
     object-fit: contain;
 }
 
+.barakaldo-page .dba-main-info {
+    min-width: 0;
+}
+
 .barakaldo-page .dba-main-info h1 {
-    margin: 0 0 9px;
-    font-size: clamp(27px, 4vw, 43px);
-    line-height: 1.1;
-    font-weight: 900;
-    letter-spacing: -1.5px;
+    margin: 0;
     color: #FFFFFF;
+    font-size: clamp(36px, 5vw, 58px);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -2.5px;
 }
 
 .barakaldo-page .dba-main-info h2 {
-    margin: 0 0 15px;
-    font-size: 13px;
-    font-weight: 600;
+    margin: 12px 0 0;
+    color: rgba(255,255,255,0.88);
+    font-size: 12px;
+    font-weight: 800;
     letter-spacing: 1.5px;
-    color: rgba(255,255,255,0.78);
 }
 
 .barakaldo-page .dba-motto {
-    margin: 0 0 18px;
+    margin: 18px 0 16px;
+    color: #F5C400;
     font-size: 13px;
-    font-weight: 500;
-    letter-spacing: 1px;
-    color: #FFFFFF;
+    font-weight: 800;
+    letter-spacing: 1.1px;
 }
+
+/* COLORES CORPORATIVOS */
 
 .barakaldo-page .dba-colors {
     display: flex;
@@ -2342,10 +2347,11 @@ a.brand.brand-logo:hover {
 
 .barakaldo-page .dba-color-dot {
     display: block;
-    width: 17px;
-    height: 17px;
+    width: 19px;
+    height: 19px;
     border-radius: 50%;
-    border: 2px solid rgba(255,255,255,0.75);
+    border: 2px solid rgba(255,255,255,0.65);
+    box-shadow: 0 3px 8px rgba(0,0,0,0.18);
 }
 
 .barakaldo-page .dba-color-dot.yellow {
@@ -2360,22 +2366,27 @@ a.brand.brand-logo:hover {
     background: #B77A45;
 }
 
-/* CARACTERÍSTICAS INSTITUCIONALES */
+/* DATOS INSTITUCIONALES */
 
 .barakaldo-page .dba-facts {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    border-top: 1px solid rgba(255,255,255,0.25);
-    border-bottom: 1px solid rgba(255,255,255,0.25);
-    margin-bottom: 30px;
+    border-top: 1px solid rgba(245,196,0,0.38);
+    border-bottom: 1px solid rgba(245,196,0,0.28);
+    padding: 21px 0;
+    margin-bottom: 28px;
 }
 
 .barakaldo-page .dba-fact {
-    min-width: 0;
-    padding: 19px 16px;
-    border: none;
-    border-right: 1px solid rgba(255,255,255,0.25);
-    background: transparent;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 0 20px;
+    border-right: 1px solid rgba(245,196,0,0.28);
+}
+
+.barakaldo-page .dba-fact:first-child {
+    padding-left: 0;
 }
 
 .barakaldo-page .dba-fact:last-child {
@@ -2383,19 +2394,17 @@ a.brand.brand-logo:hover {
 }
 
 .barakaldo-page .dba-fact span {
-    display: block;
-    margin-bottom: 8px;
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 1.3px;
-    color: rgba(255,255,255,0.72);
+    color: #F5C400;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
 }
 
 .barakaldo-page .dba-fact strong {
-    display: block;
-    font-size: 14px;
-    font-weight: 600;
     color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.4;
 }
 
 /* EQUIPACIONES */
@@ -2405,119 +2414,68 @@ a.brand.brand-logo:hover {
 }
 
 .barakaldo-page .dba-kits-heading {
-    margin-bottom: 18px;
+    display: block;
+    margin-bottom: 17px;
 }
 
 .barakaldo-page .dba-kits-heading h2 {
     margin: 0;
-    font-size: 19px;
-    font-weight: 700;
     color: #FFFFFF;
+    font-size: 23px;
+    font-weight: 900;
 }
 
 .barakaldo-page .dba-kits-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 22px;
+    gap: 15px;
 }
 
 .barakaldo-page .dba-kit {
-    min-width: 0;
-    border: none;
-    background: transparent;
-    border-radius: 0;
-    overflow: visible;
+    overflow: hidden;
+    border: 1px solid rgba(245,196,0,0.28);
+    border-radius: 13px;
+    background: rgba(23,25,30,0.55);
+    transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.barakaldo-page .dba-kit:hover {
+    transform: translateY(-4px);
+    background: rgba(23,25,30,0.78);
 }
 
 .barakaldo-page .dba-kit-image {
     width: 100%;
-    height: 205px;
+    aspect-ratio: 1 / 1;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(255,255,255,0.94);
-    border-radius: 12px;
-    padding: 12px;
-    box-sizing: border-box;
+    overflow: hidden;
+    padding: 10px;
+    background: rgba(255,255,255,0.96);
 }
 
 .barakaldo-page .dba-kit-image img {
-    max-width: 100%;
-    max-height: 100%;
-    width: auto;
-    height: auto;
+    width: 100%;
+    height: 100%;
     object-fit: contain;
 }
 
 .barakaldo-page .dba-kit-info {
-    padding: 12px 0 0;
-    background: transparent;
-    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 55px;
+    padding: 12px;
     text-align: center;
 }
 
 .barakaldo-page .dba-kit-info h3 {
     margin: 0;
-    padding: 0;
-    background: transparent;
-    border: none;
-    font-size: 13px;
-    font-weight: 500;
     color: #FFFFFF;
-}
-
-/* RESPONSIVE */
-
-@media (max-width: 760px) {
-
-    .barakaldo-page .dba-hero {
-        padding: 23px;
-    }
-
-    .barakaldo-page .dba-main-identity {
-        gap: 20px;
-    }
-
-    .barakaldo-page .dba-crest {
-        width: 115px;
-        height: 115px;
-    }
-
-    .barakaldo-page .dba-facts {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .barakaldo-page .dba-fact:nth-child(2) {
-        border-right: none;
-    }
-
-    .barakaldo-page .dba-fact:nth-child(-n+2) {
-        border-bottom: 1px solid rgba(255,255,255,0.25);
-    }
-
-    .barakaldo-page .dba-kits-grid {
-        gap: 13px;
-    }
-
-    .barakaldo-page .dba-kit-image {
-        height: 160px;
-    }
-}
-
-@media (max-width: 520px) {
-
-    .barakaldo-page .dba-main-identity {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .barakaldo-page .dba-kits-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .barakaldo-page .dba-kit-image {
-        height: 220px;
-    }
+    font-size: 13px;
+    font-weight: 800;
+    text-align: center;
 }
 
 /* NAVEGACIÓN INTERNA */
@@ -2538,7 +2496,7 @@ a.brand.brand-logo:hover {
 }
 
 .barakaldo-page .vallecas-club-card {
-    border-color: rgba(245,196,0,.18);
+    border-color: rgba(245,196,0,0.18);
 }
 
 .barakaldo-page .vallecas-club-card > span {
@@ -2550,66 +2508,115 @@ a.brand.brand-logo:hover {
 }
 
 .barakaldo-page .vallecas-placeholder {
-    border-color: rgba(245,196,0,.2);
+    border-color: rgba(245,196,0,0.2);
 }
 
-/* RESPONSIVE */
+/* RESPONSIVE: TABLETS */
 
-@media (max-width: 900px) {
-    .dba-facts {
-        grid-template-columns: repeat(2, minmax(0,1fr));
+@media (max-width: 850px) {
+    .barakaldo-page .dba-facts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: 20px;
     }
 
-    .dba-main-identity {
-        gap: 25px;
+    .barakaldo-page .dba-fact:nth-child(2) {
+        border-right: none;
     }
 
-    .dba-crest {
-        width: 170px;
-        height: 170px;
+    .barakaldo-page .dba-fact:nth-child(3) {
+        padding-left: 0;
     }
 }
 
-@media (max-width: 650px) {
-    .dba-hero {
-        padding: 22px;
+/* RESPONSIVE: MÓVILES */
+
+@media (max-width: 600px) {
+    .barakaldo-page .dba-hero {
+        padding: 20px;
+        border-radius: 15px;
     }
 
-    .dba-main-identity {
-        flex-direction: column;
+    .barakaldo-page .dba-hero-top {
         align-items: flex-start;
-        gap: 22px;
-        margin: 25px 0;
+        margin-bottom: 24px;
     }
 
-    .dba-crest {
-        width: 155px;
-        height: 155px;
+    .barakaldo-page .dba-kicker {
+        max-width: 180px;
+        line-height: 1.5;
     }
 
-    .dba-main-info h1 {
+    .barakaldo-page .dba-badge {
+        font-size: 12px;
+        padding: 10px 15px;
+    }
+
+    .barakaldo-page .dba-main-identity {
+        align-items: flex-start;
+        gap: 17px;
+    }
+
+    .barakaldo-page .dba-crest {
+        width: 125px;
+        height: 145px;
+        padding: 9px;
+    }
+
+    .barakaldo-page .dba-main-info h1 {
         font-size: 34px;
         letter-spacing: -1.5px;
     }
 
-    .dba-facts {
-        grid-template-columns: 1fr 1fr;
+    .barakaldo-page .dba-main-info h2 {
+        font-size: 9px;
+        line-height: 1.5;
+        letter-spacing: 0.8px;
     }
 
-    .dba-fact {
-        padding: 13px;
+    .barakaldo-page .dba-motto {
+        font-size: 10px;
+        line-height: 1.5;
     }
 
-    .dba-fact strong {
-        font-size: 12px;
+    .barakaldo-page .dba-facts {
+        gap: 18px 0;
+        padding: 18px 0;
     }
 
-    .dba-kits-grid {
-        grid-template-columns: 1fr;
+    .barakaldo-page .dba-fact {
+        padding: 0 10px;
     }
 
-    .dba-kit-image {
-        height: 260px;
+    .barakaldo-page .dba-fact strong {
+        font-size: 11px;
+    }
+
+    .barakaldo-page .dba-kits-heading h2 {
+        font-size: 21px;
+    }
+
+    .barakaldo-page .dba-kits-grid {
+        gap: 8px;
+    }
+
+    .barakaldo-page .dba-kit-info {
+        min-height: 60px;
+        padding: 8px 5px;
+    }
+
+    .barakaldo-page .dba-kit-info h3 {
+        font-size: 10px;
+    }
+}
+
+@media (max-width: 380px) {
+    .barakaldo-page .dba-main-identity {
+        flex-direction: column;
+    }
+
+    .barakaldo-page .dba-crest {
+        width: 125px;
+        height: 145px;
     }
 }
 /* DEGRADADO DEFINITIVO · CD CASTRELOS */
