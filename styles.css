@@ -2550,3 +2550,19 @@ a.brand.brand-logo:hover {
         height: 260px;
     }
 }
+/* DEGRADADO DEFINITIVO · CD CASTRELOS */
+.castrelos-page .vll-hero {
+    background:
+        radial-gradient(
+            ellipse at 82% 12%,
+            rgba(214, 182, 92, 0.30) 0%,
+            transparent 42%
+        ),
+        linear-gradient(
+            115deg,
+            #075536 0%,
+            #075536 38%,
+            #D6B65C 68%,
+            #242424 100%
+        );
+}
