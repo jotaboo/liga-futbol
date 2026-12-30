@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -39,6 +38,8 @@
             color: inherit;
             text-decoration: none;
         }
+
+        /* CABECERA */
 
         .topbar {
             height: 76px;
@@ -81,6 +82,34 @@
             font-weight: 700;
         }
 
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            width: 190px;
+            min-width: 190px;
+            height: 48px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .brand-logo img {
+            display: block;
+            width: 190px;
+            height: 48px;
+            max-width: 190px;
+            max-height: 48px;
+            object-fit: contain;
+            object-position: left center;
+        }
+
+        .brand-logo:hover {
+            opacity: 0.85;
+            transition: opacity 0.2s ease;
+        }
+
+        /* NAVEGACIÓN */
+
         .navigation {
             display: flex;
             justify-content: center;
@@ -110,11 +139,15 @@
             box-shadow: inset 0 -2px var(--primary);
         }
 
+        /* CONTENEDOR */
+
         .container {
             width: 90%;
             max-width: 1440px;
             margin: 35px auto;
         }
+
+        /* HERO */
 
         .hero {
             position: relative;
@@ -187,6 +220,8 @@
             font-size: 13px;
             font-weight: 700;
         }
+
+        /* SECCIONES */
 
         .section-heading {
             display: flex;
@@ -268,6 +303,97 @@
             font-size: 13px;
         }
 
+        /* CLUBES PARTICIPANTES */
+
+        .clubs-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .clubs-heading span {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .clubs-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            margin-top: 22px;
+        }
+
+        .club-card {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            min-width: 0;
+            padding: 18px;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            background: #111c30;
+            transition: transform .2s ease,
+                        border-color .2s ease,
+                        background .2s ease;
+        }
+
+        .club-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(255,255,255,.25);
+            background: #192840;
+        }
+
+        .club-card-crest {
+            width: 70px;
+            height: 70px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .club-card-crest img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .club-card-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .club-card-info h3 {
+            color: #f4f7fc;
+            font-size: 14px;
+            font-weight: 800;
+            line-height: 1.35;
+        }
+
+        .club-card-info p {
+            margin-top: 6px;
+            color: #91a1b8;
+            font-size: 12px;
+        }
+
+        .club-card-colors {
+            width: 38px;
+            height: 38px;
+            flex-shrink: 0;
+            border-radius: 9px;
+            background: linear-gradient(
+                135deg,
+                var(--club-color-one) 0%,
+                var(--club-color-one) 50%,
+                var(--club-color-two) 50%,
+                var(--club-color-two) 100%
+            );
+            box-shadow: 0 3px 10px rgba(0,0,0,.25);
+        }
+
+        /* PIE DE PÁGINA */
+
         footer {
             margin-top: 55px;
             padding: 25px 5%;
@@ -275,6 +401,14 @@
             color: var(--muted);
             text-align: center;
             font-size: 11px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1050px) {
+            .clubs-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
         }
 
         @media (max-width: 750px) {
@@ -318,171 +452,54 @@
                 padding: 20px;
             }
         }
-        /* LOGO OFICIAL LIGA CAIXABANK */
 
-.brand-logo {
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    width: 190px;
-    min-width: 190px;
-    height: 48px;
-    overflow: hidden;
-    flex-shrink: 0;
-}
+        @media (max-width: 600px) {
+            .brand-logo {
+                width: 145px;
+                min-width: 145px;
+            }
 
-.brand-logo img {
-    display: block;
-    width: 190px;
-    height: 48px;
-    max-width: 190px;
-    max-height: 48px;
-    object-fit: contain;
-    object-position: left center;
-}
+            .brand-logo img {
+                width: 145px;
+                max-width: 145px;
+            }
 
-.brand-logo:hover {
-    opacity: 0.85;
-    transition: opacity 0.2s ease;
-}
+            .clubs-grid {
+                grid-template-columns: 1fr;
+                gap: 11px;
+            }
 
-@media (max-width: 600px) {
-    .brand-logo {
-        width: 145px;
-        min-width: 145px;
-    }
+            .club-card {
+                padding: 14px;
+            }
 
-    .brand-logo img {
-        width: 145px;
-        max-width: 145px;
-    }
-}
+            .club-card-crest {
+                width: 62px;
+                height: 62px;
+            }
+
+            .club-card-info h3 {
+                font-size: 13px;
+            }
+
+            .clubs-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .hero-footer {
+                flex-wrap: wrap;
+            }
+        }
     </style>
-    
-/* =========================================
-   CLUBES PARTICIPANTES
-========================================= */
-
-.clubs-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
-    margin-top: 22px;
-}
-
-.club-card {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    min-width: 0;
-    padding: 18px;
-    border: 1px solid var(--border);
-    border-radius: 15px;
-    background: #111c30;
-    transition: transform .2s ease, border-color .2s ease,
-                background .2s ease;
-}
-
-.club-card:hover {
-    transform: translateY(-3px);
-    border-color: rgba(255,255,255,.25);
-    background: #192840;
-}
-
-.club-card-crest {
-    width: 70px;
-    height: 70px;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.club-card-crest img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-}
-
-.club-card-info {
-    flex: 1;
-    min-width: 0;
-}
-
-.club-card-info h3 {
-    color: #f4f7fc;
-    font-size: 14px;
-    font-weight: 800;
-    line-height: 1.35;
-}
-
-.club-card-info p {
-    margin-top: 6px;
-    color: #91a1b8;
-    font-size: 12px;
-}
-
-.club-card-colors {
-    width: 34px;
-    height: 34px;
-    flex-shrink: 0;
-    border-radius: 9px;
-    background: linear-gradient(
-        135deg,
-        var(--club-color-one) 0%,
-        var(--club-color-one) 50%,
-        var(--club-color-two) 50%,
-        var(--club-color-two) 100%
-    );
-    box-shadow: 0 3px 10px rgba(0,0,0,.25);
-}
-
-.clubs-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-}
-
-.clubs-heading span {
-    color: var(--muted);
-    font-size: 12px;
-}
-
-@media (max-width: 1050px) {
-    .clubs-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-@media (max-width: 600px) {
-    .clubs-grid {
-        grid-template-columns: 1fr;
-        gap: 11px;
-    }
-
-    .club-card {
-        padding: 14px;
-    }
-
-    .club-card-crest {
-        width: 62px;
-        height: 62px;
-    }
-
-    .club-card-info h3 {
-        font-size: 13px;
-    }
-}
-
 </head>
 
 <body>
 
     <header class="topbar">
-       <a href="index.html" class="brand brand-logo">
-    <img src="img/liga-caixabank.png" alt="Liga CaixaBank">
-</a>
+        <a href="index.html" class="brand brand-logo">
+            <img src="img/liga-caixabank.png" alt="Liga CaixaBank">
+        </a>
         <div class="sponsor">PATROCINADOR PRINCIPAL · CaixaBank</div>
     </header>
 
@@ -558,254 +575,253 @@
             <div class="empty-content">Aquí construiremos el apartado de actualidad.</div>
         </section>
 
-        
-<section class="content-panel" id="equipos">
+        <!-- CLUBES PARTICIPANTES -->
 
-    <div class="clubs-heading">
-        <h2>Clubes participantes</h2>
-        <span>18 CLUBES · LIGA CAIXABANK</span>
-    </div>
+        <section class="content-panel" id="equipos">
 
-    <div class="clubs-grid">
+            <div class="clubs-heading">
+                <h2>Clubes participantes</h2>
+                <span>18 CLUBES · LIGA CAIXABANK</span>
+            </div>
 
-        <!-- AE BARCELONA -->
-        <a href="equipos/aebarcelona.html" class="club-card"
-           style="--club-color-one:#142B4A; --club-color-two:#941B3D;">
-            <div class="club-card-crest">
-                <img src="img/aebarcelona.png" alt="Escudo AE Barcelona">
-            </div>
-            <div class="club-card-info">
-                <h3>AE Barcelona</h3>
-                <p>Barcelona</p>
-            </div>
-            <div class="club-card-colors"></div>
-        </a>
+            <div class="clubs-grid">
 
-        <!-- ATLÈTIC VALENCIÀ -->
-        <a href="equipos/atleticvalencia.html" class="club-card"
-           style="--club-color-one:#C52236; --club-color-two:#F2C323;">
-            <div class="club-card-crest">
-                <img src="img/atleticvalencia.png" alt="Escudo Atlètic Valencià">
-            </div>
-            <div class="club-card-info">
-                <h3>Atlètic Valencià</h3>
-                <p>Valencia</p>
-            </div>
-            <div class="club-card-colors"></div>
-        </a>
+                <!-- AE BARCELONA -->
+                <a href="equipos/aebarcelona.html" class="club-card"
+                   style="--club-color-one:#142B4A; --club-color-two:#941B3D;">
+                    <div class="club-card-crest">
+                        <img src="img/aebarcelona.png" alt="Escudo AE Barcelona">
+                    </div>
+                    <div class="club-card-info">
+                        <h3>AE Barcelona</h3>
+                        <p>Barcelona</p>
+                    </div>
+                    <div class="club-card-colors"></div>
+                </a>
 
-        <!-- CD CASTRELOS -->
-        <a href="equipos/cdcastrelos.html" class="club-card"
-           style="--club-color-one:#075536; --club-color-two:#D6B65C;">
-            <div class="club-card-crest">
-                <img src="img/cdcastrelos.png" alt="Escudo CD Castrelos">
-            </div>
-            <div class="club-card-info">
-                <h3>CD Castrelos</h3>
-                <p>Vigo</p>
-            </div>
-            <div class="club-card-colors"></div>
-        </a>
+                <!-- ATLÈTIC VALENCIÀ -->
+                <a href="equipos/atleticvalencia.html" class="club-card"
+                   style="--club-color-one:#C52236; --club-color-two:#F2C323;">
+                    <div class="club-card-crest">
+                        <img src="img/atleticvalencia.png" alt="Escudo Atlètic Valencià">
+                    </div>
+                    <div class="club-card-info">
+                        <h3>Atlètic Valencià</h3>
+                        <p>Valencia</p>
+                    </div>
+                    <div class="club-card-colors"></div>
+                </a>
 
-        <!-- CE TARRAGONA -->
-        <a href="equipos/cetarragona.html" class="club-card"
-           style="--club-color-one:#8D1838; --club-color-two:#C52B3A;">
-            <div class="club-card-crest">
-                <img src="img/cetarragona.png" alt="Escudo CE Tarragona">
-            </div>
-            <div class="club-card-info">
-                <h3>CE Tarragona</h3>
-                <p>Tarragona</p>
-            </div>
-            <div class="club-card-colors"></div>
-        </a>
+                <!-- CD CASTRELOS -->
+                <a href="equipos/cdcastrelos.html" class="club-card"
+                   style="--club-color-one:#075536; --club-color-two:#D6B65C;">
+                    <div class="club-card-crest">
+                        <img src="img/cdcastrelos.png" alt="Escudo CD Castrelos">
+                    </div>
+                    <div class="club-card-info">
+                        <h3>CD Castrelos</h3>
+                        <p>Vigo</p>
+                    </div>
+                    <div class="club-card-colors"></div>
+                </a>
 
-        <!-- DEPORTIVO BARAKALDO -->
-        <a href="equipos/deportivobarakaldo.html" class="club-card"
-           style="--club-color-one:#171717; --club-color-two:#F2C323;">
-            <div class="club-card-crest">
-                <img src="img/deportivobarakaldo.png" alt="Escudo Deportivo Barakaldo">
-            </div>
-            <div class="club-card-info">
-                <h3>Deportivo Barakaldo</h3>
-                <p>Barakaldo</p>
-            </div>
-            <div class="club-card-colors"></div>
-        </a>
+                <!-- CE TARRAGONA -->
+                <a href="equipos/cetarragona.html" class="club-card"
+                   style="--club-color-one:#142B4A; --club-color-two:#C52B3A;">
+                    <div class="club-card-crest">
+                        <img src="img/cetarragona.png" alt="Escudo CE Tarragona">
+                    </div>
+                    <div class="club-card-info">
+                        <h3>CE Tarragona</h3>
+                        <p>Tarragona</p>
+                    </div>
+                    <div class="club-card-colors"></div>
+                </a>
 
-        <!-- EK EUSKARIA -->
-        <a href="equipos/ekeuskaria.html" class="club-card"
-           style="--club-color-one:#075536; --club-color-two:#C5A34A;">
-            <div class="club-card-crest">
-                <img src="img/ekeuskaria.png" alt="Escudo EK Euskaria">
-            </div>
-            <div class="club-card-info">
-                <h3>EK Euskaria</h3>
-                <p>Bilbao</p>
-            </div>
-            <div class="club-card-colors"></div>
-        </a>
+                <!-- DEPORTIVO BARAKALDO -->
+                <a href="equipos/deportivobarakaldo.html" class="club-card"
+                   style="--club-color-one:#171717; --club-color-two:#F2C323;">
+                    <div class="club-card-crest">
+                        <img src="img/deportivobarakaldo.png" alt="Escudo Deportivo Barakaldo">
+                    </div>
+                    <div class="club-card-info">
+                        <h3>Deportivo Barakaldo</h3>
+                        <p>Barakaldo</p>
+                    </div>
+                    <div class="club-card-colors"></div>
+                </a>
 
-        <!-- FC MÁLAGA -->
-        <a href="equipos/fcmalaga.html" class="club-card"
-           style="--club-color-one:#65B4D8; --club-color-two:#12345B;">
-            <div class="club-card-crest">
-                <img src="img/fcmalaga.png" alt="Escudo FC Málaga">
-            </div>
-            <div class="club-card-info">
-                <h3>FC Málaga</h3>
-                <p>Málaga</p>
-            </div>
-            <div class="club-card-colors"></div>
-        </a>
+                <!-- EK EUSKARIA -->
+                <a href="equipos/ekeuskaria.html" class="club-card"
+                   style="--club-color-one:#075536; --club-color-two:#C5A34A;">
+                    <div class="club-card-crest">
+                        <img src="img/ekeuskaria.png" alt="Escudo EK Euskaria">
+                    </div>
+                    <div class="club-card-info">
+                        <h3>EK Euskaria</h3>
+                        <p>Bilbao</p>
+                    </div>
+                    <div class="club-card-colors"></div>
+                </a>
 
-        <!-- METROPOLITANO SC -->
-        <a href="equipos/metropolitanosc.html" class="club-card"
-           style="--club-color-one:#07583D; --club-color-two:#F5F5F5;">
-            <div class="club-card-crest">
-                <img src="img/metropolitanosc.png" alt="Escudo Metropolitano SC">
-            </div>
-            <div class="club-card-info">
-                <h3>Metropolitano SC</h3>
-                <p>Madrid</p>
-            </div>
-            <div class="club-card-colors"></div>
-        </a>
+                <!-- FC MÁLAGA -->
+                <a href="equipos/fcmalaga.html" class="club-card"
+                   style="--club-color-one:#65B4D8; --club-color-two:#12345B;">
+                    <div class="club-card-crest">
+                        <img src="img/fcmalaga.png" alt="Escudo FC Málaga">
+                    </div>
+                    <div class="club-card-info">
+                        <h3>FC Málaga</h3>
+                        <p>Málaga</p>
+                    </div>
+                    <div class="club-card-colors"></div>
+                </a>
 
-        <!-- RAYO CANARIO -->
-        <a href="equipos/rayocanario.html" class="club-card"
-           style="--club-color-one:#F2C52B; --club-color-two:#174B91;">
-            <div class="club-card-crest">
-                <img src="img/rayocanario.png" alt="Escudo Rayo Canario">
-            </div>
-            <div class="club-card-info">
-                <h3>Rayo Canario</h3>
-                <p>Las Palmas de Gran Canaria</p>
-            </div>
-            <div class="club-card-colors"></div>
-        </a>
+                <!-- METROPOLITANO SC -->
+                <a href="equipos/metropolitanosc.html" class="club-card"
+                   style="--club-color-one:#07583D; --club-color-two:#F5F5F5;">
+                    <div class="club-card-crest">
+                        <img src="img/metropolitanosc.png" alt="Escudo Metropolitano SC">
+                    </div>
+                    <div class="club-card-info">
+                        <h3>Metropolitano SC</h3>
+                        <p>Madrid</p>
+                    </div>
+                    <div class="club-card-colors"></div>
+                </a>
 
-        <!-- RC LUGO -->
-        <a href="equipos/rclugo.html" class="club-card"
-           style="--club-color-one:#B51F35; --club-color-two:#F5F5F5;">
-            <div class="club-card-crest">
-                <img src="img/rclugo.png" alt="Escudo RC Lugo">
-            </div>
-            <div class="club-card-info">
-                <h3>RC Lugo</h3>
-                <p>Lugo</p>
-            </div>
-            <div class="club-card-colors"></div>
-        </a>
+                <!-- RAYO CANARIO -->
+                <a href="equipos/rayocanario.html" class="club-card"
+                   style="--club-color-one:#F2C52B; --club-color-two:#174B91;">
+                    <div class="club-card-crest">
+                        <img src="img/rayocanario.png" alt="Escudo Rayo Canario">
+                    </div>
+                    <div class="club-card-info">
+                        <h3>Rayo Canario</h3>
+                        <p>Las Palmas de Gran Canaria</p>
+                    </div>
+                    <div class="club-card-colors"></div>
+                </a>
 
-        <!-- RCD ZARAGOZA -->
-        <a href="equipos/rcdzaragoza.html" class="club-card"
-           style="--club-color-one:#B51F35; --club-color-two:#F0C52B;">
-            <div class="club-card-crest">
-                <img src="img/rcdzaragoza.png" alt="Escudo RCD Zaragoza">
-            </div>
-            <div class="club-card-info">
-                <h3>RCD Zaragoza</h3>
-                <p>Zaragoza</p>
-            </div>
-            <div class="club-card-colors"></div>
-        </a>
+                <!-- RC LUGO -->
+                <a href="equipos/rclugo.html" class="club-card"
+                   style="--club-color-one:#B51F35; --club-color-two:#F5F5F5;">
+                    <div class="club-card-crest">
+                        <img src="img/rclugo.png" alt="Escudo RC Lugo">
+                    </div>
+                    <div class="club-card-info">
+                        <h3>RC Lugo</h3>
+                        <p>Lugo</p>
+                    </div>
+                    <div class="club-card-colors"></div>
+                </a>
 
-        <!-- RCF MADRID -->
-        <a href="equipos/rcfmadrid.html" class="club-card"
-           style="--club-color-one:#8B1735; --club-color-two:#D1AA45;">
-            <div class="club-card-crest">
-                <img src="img/rcfmadrid.png" alt="Escudo RCF Madrid">
-            </div>
-            <div class="club-card-info">
-                <h3>RCF Madrid</h3>
-                <p>Madrid</p>
-            </div>
-            <div class="club-card-colors"></div>
-        </a>
+                <!-- RCD ZARAGOZA -->
+                <a href="equipos/rcdzaragoza.html" class="club-card"
+                   style="--club-color-one:#B51F35; --club-color-two:#F0C52B;">
+                    <div class="club-card-crest">
+                        <img src="img/rcdzaragoza.png" alt="Escudo RCD Zaragoza">
+                    </div>
+                    <div class="club-card-info">
+                        <h3>RCD Zaragoza</h3>
+                        <p>Zaragoza</p>
+                    </div>
+                    <div class="club-card-colors"></div>
+                </a>
 
-        <!-- REAL SEVILLA -->
-        <a href="equipos/realsevilla.html" class="club-card"
-           style="--club-color-one:#172B4D; --club-color-two:#F5F5F5;">
-            <div class="club-card-crest">
-                <img src="img/realsevilla.png" alt="Escudo Real Sevilla">
-            </div>
-            <div class="club-card-info">
-                <h3>Real Sevilla</h3>
-                <p>Sevilla</p>
-            </div>
-            <div class="club-card-colors"></div>
-        </a>
+                <!-- RCF MADRID -->
+                <a href="equipos/rcfmadrid.html" class="club-card"
+                   style="--club-color-one:#8B1735; --club-color-two:#D1AA45;">
+                    <div class="club-card-crest">
+                        <img src="img/rcfmadrid.png" alt="Escudo RCF Madrid">
+                    </div>
+                    <div class="club-card-info">
+                        <h3>RCF Madrid</h3>
+                        <p>Madrid</p>
+                    </div>
+                    <div class="club-card-colors"></div>
+                </a>
 
-        <!-- SD PUCELA -->
-        <a href="equipos/sdpucela.html" class="club-card"
-           style="--club-color-one:#542477; --club-color-two:#F5F5F5;">
-            <div class="club-card-crest">
-                <img src="img/sdpucela.png" alt="Escudo SD Pucela">
-            </div>
-            <div class="club-card-info">
-                <h3>SD Pucela</h3>
-                <p>Valladolid</p>
-            </div>
-            <div class="club-card-colors"></div>
-        </a>
+                <!-- REAL SEVILLA -->
+                <a href="equipos/realsevilla.html" class="club-card"
+                   style="--club-color-one:#172B4D; --club-color-two:#F5F5F5;">
+                    <div class="club-card-crest">
+                        <img src="img/realsevilla.png" alt="Escudo Real Sevilla">
+                    </div>
+                    <div class="club-card-info">
+                        <h3>Real Sevilla</h3>
+                        <p>Sevilla</p>
+                    </div>
+                    <div class="club-card-colors"></div>
+                </a>
 
-        <!-- SPORTING LUCENTINO -->
-        <a href="equipos/sportinglucentino.html" class="club-card"
-           style="--club-color-one:#1769AA; --club-color-two:#D1AD55;">
-            <div class="club-card-crest">
-                <img src="img/sportinglucentino.png" alt="Escudo Sporting Lucentino">
-            </div>
-            <div class="club-card-info">
-                <h3>Sporting Lucentino</h3>
-                <p>Alicante</p>
-            </div>
-            <div class="club-card-colors"></div>
-        </a>
+                <!-- SD PUCELA -->
+                <a href="equipos/sdpucela.html" class="club-card"
+                   style="--club-color-one:#542477; --club-color-two:#F5F5F5;">
+                    <div class="club-card-crest">
+                        <img src="img/sdpucela.png" alt="Escudo SD Pucela">
+                    </div>
+                    <div class="club-card-info">
+                        <h3>SD Pucela</h3>
+                        <p>Valladolid</p>
+                    </div>
+                    <div class="club-card-colors"></div>
+                </a>
 
-        <!-- TRIANA BALOMPIÉ -->
-        <a href="equipos/trianabalompie.html" class="club-card"
-           style="--club-color-one:#A51F35; --club-color-two:#16845B;">
-            <div class="club-card-crest">
-                <img src="img/trianabalompie.png" alt="Escudo Triana Balompié">
-            </div>
-            <div class="club-card-info">
-                <h3>Triana Balompié</h3>
-                <p>Sevilla</p>
-            </div>
-            <div class="club-card-colors"></div>
-        </a>
+                <!-- SPORTING LUCENTINO -->
+                <a href="equipos/sportinglucentino.html" class="club-card"
+                   style="--club-color-one:#1769AA; --club-color-two:#D1AD55;">
+                    <div class="club-card-crest">
+                        <img src="img/sportinglucentino.png" alt="Escudo Sporting Lucentino">
+                    </div>
+                    <div class="club-card-info">
+                        <h3>Sporting Lucentino</h3>
+                        <p>Alicante</p>
+                    </div>
+                    <div class="club-card-colors"></div>
+                </a>
 
-        <!-- UD GIJÓN -->
-        <a href="equipos/udgijon.html" class="club-card"
-           style="--club-color-one:#B51F35; --club-color-two:#172B4D;">
-            <div class="club-card-crest">
-                <img src="img/udgijon.png" alt="Escudo UD Gijón">
-            </div>
-            <div class="club-card-info">
-                <h3>UD Gijón</h3>
-                <p>Gijón</p>
-            </div>
-            <div class="club-card-colors"></div>
-        </a>
+                <!-- TRIANA BALOMPIÉ -->
+                <a href="equipos/trianabalompie.html" class="club-card"
+                   style="--club-color-one:#A51F35; --club-color-two:#16845B;">
+                    <div class="club-card-crest">
+                        <img src="img/trianabalompie.png" alt="Escudo Triana Balompié">
+                    </div>
+                    <div class="club-card-info">
+                        <h3>Triana Balompié</h3>
+                        <p>Sevilla</p>
+                    </div>
+                    <div class="club-card-colors"></div>
+                </a>
 
-        <!-- VALLECAS CF -->
-        <a href="equipos/vallecascf.html" class="club-card"
-           style="--club-color-one:#C51E32; --club-color-two:#171717;">
-            <div class="club-card-crest">
-                <img src="img/vallecascf.png" alt="Escudo Vallecas CF">
+                <!-- UD GIJÓN -->
+                <a href="equipos/udgijon.html" class="club-card"
+                   style="--club-color-one:#B51F35; --club-color-two:#172B4D;">
+                    <div class="club-card-crest">
+                        <img src="img/udgijon.png" alt="Escudo UD Gijón">
+                    </div>
+                    <div class="club-card-info">
+                        <h3>UD Gijón</h3>
+                        <p>Gijón</p>
+                    </div>
+                    <div class="club-card-colors"></div>
+                </a>
+
+                <!-- VALLECAS CF -->
+                <a href="equipos/vallecascf.html" class="club-card"
+                   style="--club-color-one:#C51E32; --club-color-two:#171717;">
+                    <div class="club-card-crest">
+                        <img src="img/vallecascf.png" alt="Escudo Vallecas CF">
+                    </div>
+                    <div class="club-card-info">
+                        <h3>Vallecas CF</h3>
+                        <p>Madrid</p>
+                    </div>
+                    <div class="club-card-colors"></div>
+                </a>
+
             </div>
-            <div class="club-card-info">
-                <h3>Vallecas CF</h3>
-                <p>Madrid</p>
-            </div>
-            <div class="club-card-colors"></div>
-        </a>
-
-    </div>
-
-</section>
-
+        </section>
 
     </main>
 
