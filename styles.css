@@ -2211,3 +2211,11 @@ a.brand.brand-logo:hover {
 .castrelos-page .vallecas-section-number {
     color: #D6B65C;
 }
+/* Fondos blancos para las equipaciones del CD Castrelos */
+.castrelos-page .vll-kit-image {
+    background: #FFFFFF;
+}
+
+.castrelos-page .vll-kit-image img {
+    object-fit: contain;
+}
