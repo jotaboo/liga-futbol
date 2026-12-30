@@ -2153,3 +2153,61 @@ a.brand.brand-logo:hover {
         flex-basis: 115px;
     }
 }
+
+/* =========================================
+   CD CASTRELOS - IDENTIDAD CORPORATIVA
+   ========================================= */
+
+.castrelos-page .vll-hero {
+    background:
+        radial-gradient(circle at 85% 15%, rgba(214, 182, 92, 0.18), transparent 30%),
+        linear-gradient(120deg, #075536 0%, #06432e 55%, #242424 100%);
+    border-color: rgba(214, 182, 92, 0.3);
+}
+
+.castrelos-page .vll-kicker,
+.castrelos-page .vll-badge,
+.castrelos-page .vll-motto {
+    color: #D6B65C;
+}
+
+.castrelos-page .vll-badge {
+    border-color: rgba(214, 182, 92, 0.5);
+}
+
+.castrelos-page .vll-color-dot.green {
+    background: #075536;
+}
+
+.castrelos-page .vll-color-dot.gold {
+    background: #D6B65C;
+}
+
+.castrelos-page .vll-color-dot.black {
+    background: #242424;
+}
+
+.castrelos-page .vll-fact {
+    border-color: rgba(214, 182, 92, 0.2);
+}
+
+.castrelos-page .vll-kit {
+    border-color: rgba(214, 182, 92, 0.25);
+}
+
+.castrelos-page .vll-kit-image {
+    background: linear-gradient(145deg, #075536, #123b2b);
+}
+
+.castrelos-page .vll-kit-info {
+    border-color: rgba(214, 182, 92, 0.2);
+}
+
+.castrelos-page .vll-kit-info h3 {
+    color: #D6B65C;
+}
+
+.castrelos-page .vallecas-section-kicker,
+.castrelos-page .vallecas-section-number {
+    color: #D6B65C;
+}
