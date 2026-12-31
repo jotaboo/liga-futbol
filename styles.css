@@ -2635,16 +2635,22 @@ a.brand.brand-logo:hover {
             #242424 100%
         );
 }
-/* VALLECAS CF - AJUSTE DEL BLOQUE DE EQUIPACIONES */
-.vallecas-page .vll-kits {
-    padding-left: 38px;
-    padding-right: 38px;
+/* VALLECAS CF - DIMENSIONES DEL BLOQUE DE EQUIPACIONES */
+.vallecas-page .vallecas-container > .vll-kits {
+    width: 100%;
+    max-width: 100%;
+    margin: 30px 0;
+    padding: 38px;
+    box-sizing: border-box;
+}
+
+.vallecas-page .vll-kits-grid {
+    width: 100%;
     box-sizing: border-box;
 }
 
 @media (max-width: 700px) {
-    .vallecas-page .vll-kits {
-        padding-left: 12px;
-        padding-right: 12px;
+    .vallecas-page .vallecas-container > .vll-kits {
+        padding: 18px 12px;
     }
 }
