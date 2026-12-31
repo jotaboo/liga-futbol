@@ -2635,3 +2635,16 @@ a.brand.brand-logo:hover {
             #242424 100%
         );
 }
+/* VALLECAS CF - AJUSTE DEL BLOQUE DE EQUIPACIONES */
+.vallecas-page .vll-kits {
+    padding-left: 38px;
+    padding-right: 38px;
+    box-sizing: border-box;
+}
+
+@media (max-width: 700px) {
+    .vallecas-page .vll-kits {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+}
